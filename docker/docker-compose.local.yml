@@ -1,0 +1,78 @@
+name: pnj
+
+services:
+
+  #PHP Service
+  pnj-be-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pnj-be/php:8.3.0-fpm
+    container_name: pnj-be-app
+    restart: unless-stopped
+    tty: true
+    environment:
+      SERVICE_NAME: app
+      SERVICE_TAGS: dev
+
+    working_dir: /var/www/html
+    user: "0:0"
+    volumes:
+      - ../src/.:/var/www/html
+      - ./php/local.ini:/usr/local/etc/php/conf.d/local.ini
+      - ./local_disk:/var/www/html/storage/app/private
+
+    links:
+      - pnj-mongodb
+    networks:
+      - pnj_network
+
+  #Nginx Service
+  pnj-be-nginx:
+    image: nginx:alpine
+    container_name: pnj-be-nginx
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "2005:80"
+    volumes:
+      - ../src/.:/var/www/html
+      - ./nginx:/etc/nginx/conf.d
+    depends_on:
+      - pnj-be-app
+    networks:
+      - pnj_network
+
+  pnj-mongodb:
+    image: mongo:latest
+    container_name: pnj-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: secretpassword
+    volumes:
+      - ../../docker_data/mongodb:/data/db
+      - ./mongo-keyfile:/tmp/mongo-keyfile:ro
+    command: >
+      bash -c "
+        cp /tmp/mongo-keyfile /etc/mongo-keyfile &&
+        chown mongodb:mongodb /etc/mongo-keyfile &&
+        chmod 400 /etc/mongo-keyfile &&
+        mongod --bind_ip_all --replSet rs0 --keyFile /etc/mongo-keyfile --auth
+      "
+    networks:
+      - pnj_network
+
+#Docker Networks
+networks:
+  pnj_network:
+    external: true
+    name: pnj_network
+
+
+#Volumes
+volumes:
+  dbdata:
+    driver: local

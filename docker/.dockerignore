@@ -1,0 +1,7 @@
+docker/
+vendor/
+node_modules/
+.env
+.git
+.gitignore
+*.log
