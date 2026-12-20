@@ -93,11 +93,17 @@ class BrandRepository extends BaseRepository implements BrandRepositoryInterface
         $pipeline[] = ['$addFields' => ['logo' => ['$first' => '$logo']]];
         $pipeline[] = ['$lookup' => [
             'from' => 'files',
-            'localField' => 'cover_file_id',
+            'localField' => 'showcase_image_file_id',
             'foreignField' => '_id',
-            'as' => 'cover',
+            'as' => 'showcase_image',
         ]];
-        $pipeline[] = ['$addFields' => ['cover' => ['$first' => '$cover']]];
+        $pipeline[] = ['$addFields' => ['showcase_image' => ['$first' => '$showcase_image']]];
+        $pipeline[] = ['$lookup' => [
+            'from' => 'files',
+            'localField' => 'cover_file_ids',
+            'foreignField' => '_id',
+            'as' => 'covers',
+        ]];
         $pipeline[] = ['$lookup' => [
             'from' => 'products',
             'let' => ['brandId' => '$_id'],
@@ -117,6 +123,25 @@ class BrandRepository extends BaseRepository implements BrandRepositoryInterface
 
         $results = DB::table('brands')->raw(fn($c) => $c->aggregate($pipeline));
         return collect($results);
+    }
+
+    public function getBrandDetailJoined(\MongoDB\BSON\ObjectId $id): ?array
+    {
+        $pipeline = [
+            ['$match' => ['_id' => $id]],
+            ['$lookup' => ['from' => 'files', 'localField' => 'logo_file_id', 'foreignField' => '_id', 'as' => 'logo']],
+            ['$addFields' => ['logo' => ['$first' => '$logo']]],
+            ['$lookup' => ['from' => 'files', 'localField' => 'showcase_image_file_id', 'foreignField' => '_id', 'as' => 'showcase_image']],
+            ['$addFields' => ['showcase_image' => ['$first' => '$showcase_image']]],
+            ['$lookup' => ['from' => 'files', 'localField' => 'cover_file_ids', 'foreignField' => '_id', 'as' => 'covers']],
+            ['$limit' => 1],
+        ];
+        $results = DB::table('brands')->raw(fn($c) => $c->aggregate($pipeline));
+        $items = collect($results);
+        if ($items->isEmpty()) {
+            return null;
+        }
+        return (array) $items->first();
     }
 
     public function getBrandTotal(array $filter = []): int

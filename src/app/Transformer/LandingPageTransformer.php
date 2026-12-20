@@ -79,13 +79,19 @@ class LandingPageTransformer
         $result = [];
         foreach ($items as $b) {
             $logo = FileRepositoryTransformer::convertRaw($b['logo'] ?? null);
-            $cover = FileRepositoryTransformer::convertRaw($b['cover'] ?? null);
+            $showcase = FileRepositoryTransformer::convertRaw($b['showcase_image'] ?? null);
+            $coverUrls = [];
+            foreach ((array) ($b['covers'] ?? []) as $c) {
+                $t = FileRepositoryTransformer::convertRaw($c);
+                if (!empty($t['src'])) { $coverUrls[] = $t['src']; }
+            }
             $result[] = [
                 'id' => BaseTransformer::convertIdToString($b['_id'] ?? null),
                 'name' => $b['name'] ?? null,
                 'slug' => $b['slug'] ?? null,
                 'logo_url' => $logo['src'] ?? null,
-                'cover_url' => $cover['src'] ?? null,
+                'showcase_image_url' => $showcase['src'] ?? null,
+                'cover_urls' => $coverUrls,
             ];
         }
         return $result;

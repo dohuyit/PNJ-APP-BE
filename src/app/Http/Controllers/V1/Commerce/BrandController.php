@@ -44,11 +44,14 @@ class BrandController extends Controller
 
     public function getBrandDetail(string $_id)
     {
-        $brand = $this->getBrandById($_id);
-        if (!$brand) {
+        if (!MongoDBHelper::isObjectIdValid($_id)) {
             return $this->responseFail(message: 'Thương hiệu không tồn tại', statusCode: 404);
         }
-        return $this->responseSuccess(['brand' => BrandRepositoryTransformer::convertDetail($brand)]);
+        $joined = $this->brandRepository->getBrandDetailJoined(BaseTransformer::normalizeId($_id));
+        if (!$joined) {
+            return $this->responseFail(message: 'Thương hiệu không tồn tại', statusCode: 404);
+        }
+        return $this->responseSuccess(['brand' => BrandRepositoryTransformer::convertDetailJoined($joined)]);
     }
 
     public function createBrand(CreateBrandRequest $request)

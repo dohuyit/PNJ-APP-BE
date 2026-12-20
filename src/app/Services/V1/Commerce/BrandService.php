@@ -67,7 +67,11 @@ class BrandService
             'sort' => (int) ($data['sort'] ?? 0),
             'status' => $data['status'] ?? Brand::STATUS_DRAFT,
             'logo_file_id' => BaseTransformer::normalizeId($data['logo_file_id'] ?? null),
-            'cover_file_id' => BaseTransformer::normalizeId($data['cover_file_id'] ?? null),
+            'showcase_image_file_id' => BaseTransformer::normalizeId($data['showcase_image_file_id'] ?? null),
+            'cover_file_ids' => array_values(array_filter(array_map(
+                fn($x) => BaseTransformer::normalizeId($x),
+                (array) ($data['cover_file_ids'] ?? [])
+            ))),
             'seo' => BaseTransformer::normalizeSeo((array) ($data['seo'] ?? [])),
             'created_by' => BaseTransformer::normalizeId((string) Auth::id()),
             'created_at' => $now,
@@ -122,8 +126,14 @@ class BrandService
         if (array_key_exists('logo_file_id', $data)) {
             $updateData['logo_file_id'] = BaseTransformer::normalizeId($data['logo_file_id']);
         }
-        if (array_key_exists('cover_file_id', $data)) {
-            $updateData['cover_file_id'] = BaseTransformer::normalizeId($data['cover_file_id']);
+        if (array_key_exists('showcase_image_file_id', $data)) {
+            $updateData['showcase_image_file_id'] = BaseTransformer::normalizeId($data['showcase_image_file_id']);
+        }
+        if (array_key_exists('cover_file_ids', $data)) {
+            $updateData['cover_file_ids'] = array_values(array_filter(array_map(
+                fn($x) => BaseTransformer::normalizeId($x),
+                (array) $data['cover_file_ids']
+            )));
         }
         if (array_key_exists('seo', $data)) {
             $updateData['seo'] = BaseTransformer::normalizeSeo((array) $data['seo'], $brand->getSeo());

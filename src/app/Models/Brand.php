@@ -21,7 +21,8 @@ class Brand extends Model
         'name',
         'slug',
         'logo_file_id',
-        'cover_file_id',
+        'showcase_image_file_id',
+        'cover_file_ids',
         'description',
         'group',          // product | retail | partnership | watch_maker
         'origin',         // swiss | japan | fashion
@@ -84,8 +85,15 @@ class Brand extends Model
     public function setSlug(?string $v): void { $this->slug = $v; }
     public function getLogoFileId(): ?ObjectId { return BaseTransformer::normalizeId($this->logo_file_id ?? null); }
     public function setLogoFileId(?ObjectId $v): void { $this->logo_file_id = $v; }
-    public function getCoverFileId(): ?ObjectId { return BaseTransformer::normalizeId($this->cover_file_id ?? null); }
-    public function setCoverFileId(?ObjectId $v): void { $this->cover_file_id = $v; }
+    public function getShowcaseImageFileId(): ?ObjectId { return BaseTransformer::normalizeId($this->showcase_image_file_id ?? null); }
+    public function setShowcaseImageFileId(?ObjectId $v): void { $this->showcase_image_file_id = $v; }
+    public function getCoverFileIds(): array
+    {
+        $ids = $this->cover_file_ids ?? [];
+        if (!is_array($ids)) { return []; }
+        return array_values(array_filter(array_map(fn($x) => BaseTransformer::normalizeId($x), $ids)));
+    }
+    public function setCoverFileIds(array $v): void { $this->cover_file_ids = $v; }
     public function getDescription(): ?string { return $this->description ?? null; }
     public function setDescription(?string $v): void { $this->description = $v; }
     public function getGroup(): ?string { return $this->group ?? null; }

@@ -15,4 +15,5 @@ interface BrandRepositoryInterface
     public function getBrandList(int $page, int $limit, array $filter = []): Collection;
     public function getBrandFilter(array $filter = []): Collection;
     public function getBrandTotal(array $filter = []): int;
+    public function getBrandDetailJoined(\MongoDB\BSON\ObjectId $id): ?array;
 }

@@ -112,7 +112,7 @@ class LandingPageService
 
         ## Collections featured (7 đầu)
         $collectionsFeatured = LandingPageTransformer::toFeaturedCollectionList(
-            $this->collectionRepository->getCollectionList(1, 7, ['status' => 'active'])
+            $this->collectionRepository->getCollectionList(1, 8, ['status' => 'active'])
         );
 
         ## Blog teasers

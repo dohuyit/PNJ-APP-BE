@@ -19,7 +19,9 @@ class UpdateBrandRequest extends BaseFormRequest
             'sort' => 'nullable|integer',
             'status' => 'nullable|string|in:draft,active,inactive',
             'logo_file_id' => 'nullable|string',
-            'cover_file_id' => 'nullable|string',
+            'showcase_image_file_id' => 'nullable|string',
+            'cover_file_ids' => 'nullable|array',
+            'cover_file_ids.*' => 'nullable|string',
             'seo' => 'nullable|array',
         ];
     }
