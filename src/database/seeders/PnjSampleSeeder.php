@@ -77,6 +77,17 @@ class PnjSampleSeeder extends Seeder
             'updated_at' => $now,
         ]);
 
+        DB::table('users')->where('email', 'dohuy@pnj.com.vn')->delete();
+        User::create([
+            'name' => 'Do Huy',
+            'email' => 'dohuy@pnj.com.vn',
+            'password' => Hash::make('dohuy123'),
+            'role_id' => $superRoleId,
+            'status' => User::STATUS_ACTIVE,
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
         ## 2. Files — ảnh sample từ unsplash (CDN URL thật, FE hiện thị được)
         $filePresets = [
             ['name' => 'banner-hero-1', 'url' => 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1600&q=80'],

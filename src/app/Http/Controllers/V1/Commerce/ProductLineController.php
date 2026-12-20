@@ -4,6 +4,8 @@ namespace App\Http\Controllers\V1\Commerce;
 
 use App\Helpers\MongoDBHelper;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\V1\Commerce\ProductLine\CreateProductLineRequest;
+use App\Http\Requests\V1\Commerce\ProductLine\UpdateProductLineRequest;
 use App\Models\ProductLine;
 use App\Repositories\ProductLineRepositoryInterface;
 use App\Services\V1\Commerce\ProductLineService;
@@ -29,6 +31,16 @@ class ProductLineController extends Controller
         return $this->responseSuccess($result->getResult());
     }
 
+    public function getProductLineFilter(Request $request)
+    {
+        $params = $request->validate([
+            'query' => 'nullable|string|max:200',
+            'status' => 'nullable|string|max:50',
+        ]);
+        $result = $this->productLineService->getProductLineFilter($params);
+        return $this->responseSuccess($result->getResult());
+    }
+
     public function getProductLineDetail(string $_id)
     {
         $p = $this->getById($_id);
@@ -38,18 +50,9 @@ class ProductLineController extends Controller
         return $this->responseSuccess(['product_line' => ProductLineRepositoryTransformer::convertDetail($p)]);
     }
 
-    public function createProductLine(Request $request)
+    public function createProductLine(CreateProductLineRequest $request)
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200',
-            'short_description' => 'nullable|string|max:500',
-            'banner_file_id' => 'nullable|string',
-            'is_featured_home' => 'nullable|boolean',
-            'sort' => 'nullable|integer',
-            'status' => 'nullable|string|in:draft,active,inactive',
-            'seo' => 'nullable|array',
-        ]);
+        $data = $request->validated();
         $result = $this->productLineService->createProductLine($data);
         if (!$result->isSuccess()) {
             return $this->responseFail(message: $result->getMessage());
@@ -57,13 +60,13 @@ class ProductLineController extends Controller
         return $this->responseSuccess(data: $result->getData(), message: $result->getMessage());
     }
 
-    public function updateProductLine(string $_id, Request $request)
+    public function updateProductLine(string $_id, UpdateProductLineRequest $request)
     {
         $p = $this->getById($_id);
         if (!$p) {
             return $this->responseFail(message: 'Dòng hàng không tồn tại', statusCode: 404);
         }
-        $result = $this->productLineService->updateProductLine($p, $request->all());
+        $result = $this->productLineService->updateProductLine($p, $request->validated());
         if (!$result->isSuccessCode()) {
             return $this->responseFail(message: $result->getMessage());
         }

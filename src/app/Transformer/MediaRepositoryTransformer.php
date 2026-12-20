@@ -11,14 +11,15 @@ class MediaRepositoryTransformer
         $result = [];
         foreach ($items as $it) {
             $it = (array) $it;
+            $signed = FileRepositoryTransformer::convertRaw($it);
             $result[] = [
                 'id' => BaseTransformer::convertIdToString($it['_id'] ?? null),
                 'name' => $it['name'] ?? null,
                 'original_name' => $it['original_name'] ?? null,
                 'folder' => $it['folder'] ?? null,
                 'kind' => $it['kind'] ?? null,
-                'url' => $it['url'] ?? null,
-                'thumbnail_url' => $it['thumbnail_url'] ?? null,
+                'url' => $signed['src'] ?? null,
+                'thumbnail_url' => $signed['src'] ?? null,
                 'width' => $it['width'] ?? null,
                 'height' => $it['height'] ?? null,
                 'size_bytes' => (int) ($it['size_bytes'] ?? 0),

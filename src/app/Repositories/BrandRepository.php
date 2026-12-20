@@ -34,6 +34,29 @@ class BrandRepository extends BaseRepository implements BrandRepositoryInterface
         return Brand::where($conditions)->count();
     }
 
+    /** Slim list cho select UI: chỉ trả id/name/slug, limit 50, không lookup ảnh. */
+    public function getBrandFilter(array $filter = []): Collection
+    {
+        $match = [];
+        if (!empty($filter['query'])) {
+            $regex = MongoDBHelper::safeRegex($filter['query']);
+            $match['$or'] = [['name' => $regex], ['slug' => $regex]];
+        }
+        if (!empty($filter['status'])) {
+            $match['status'] = (string) $filter['status'];
+        }
+        if (!empty($filter['group'])) {
+            $match['group'] = (string) $filter['group'];
+        }
+        $pipeline = [
+            ['$match' => (object) $match],
+            ['$project' => ['_id' => 1, 'name' => 1, 'slug' => 1, 'group' => 1]],
+            ['$sort' => ['sort' => 1, 'name' => 1]],
+            ['$limit' => 50],
+        ];
+        return collect(DB::table('brands')->raw(fn($c) => $c->aggregate($pipeline)));
+    }
+
     /** Pipeline: filter + lookup files (logo) + count sản phẩm + sort. */
     public function getBrandList(int $page, int $limit, array $filter = []): Collection
     {
@@ -68,6 +91,13 @@ class BrandRepository extends BaseRepository implements BrandRepositoryInterface
             'as' => 'logo',
         ]];
         $pipeline[] = ['$addFields' => ['logo' => ['$first' => '$logo']]];
+        $pipeline[] = ['$lookup' => [
+            'from' => 'files',
+            'localField' => 'cover_file_id',
+            'foreignField' => '_id',
+            'as' => 'cover',
+        ]];
+        $pipeline[] = ['$addFields' => ['cover' => ['$first' => '$cover']]];
         $pipeline[] = ['$lookup' => [
             'from' => 'products',
             'let' => ['brandId' => '$_id'],

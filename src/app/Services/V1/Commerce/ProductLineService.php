@@ -31,6 +31,15 @@ class ProductLineService
         return $result;
     }
 
+    public function getProductLineFilter(array $params): ListAggregate
+    {
+        $items = $this->productLineRepository->getProductLineFilter($params);
+        $data = ProductLineRepositoryTransformer::getFilter($items);
+        $result = new ListAggregate($data);
+        $result->setMeta(page: 1, perPage: count($data), total: count($data));
+        return $result;
+    }
+
     public function createProductLine(array $data): DataAggregate
     {
         $result = new DataAggregate();

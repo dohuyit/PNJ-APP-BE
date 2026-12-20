@@ -76,6 +76,7 @@ class ProductController extends Controller
             'price_note' => 'nullable|string',
             'card_note' => 'nullable|string',
             'media_file_ids' => 'nullable|array',
+            'media_file_ids.*' => 'distinct|string',
             'short_description' => 'nullable|string',
             'description_html' => 'nullable|string',
             'after_sales_policy_id' => 'nullable|string',
@@ -99,6 +100,12 @@ class ProductController extends Controller
         $p = $this->getById($_id);
         if (!$p) {
             return $this->responseFail(message: 'Sản phẩm không tồn tại', statusCode: 404);
+        }
+        if ($request->has('media_file_ids')) {
+            $request->validate([
+                'media_file_ids' => 'array',
+                'media_file_ids.*' => 'distinct|string',
+            ]);
         }
         $result = $this->service->updateProduct($p, $request->all());
         if (!$result->isSuccessCode()) {

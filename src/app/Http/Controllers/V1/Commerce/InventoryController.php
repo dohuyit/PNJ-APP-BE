@@ -47,4 +47,40 @@ class InventoryController extends Controller
         }
         return $this->responseSuccess(message: $result->getMessage());
     }
+
+    public function transferInventory(Request $request)
+    {
+        $data = $request->validate([
+            'from_store_id' => 'required|string',
+            'to_store_id' => 'required|string|different:from_store_id',
+            'items' => 'required|array|min:1',
+            'items.*.sku_id' => 'required|string',
+            'items.*.qty' => 'required|integer|min:1',
+        ]);
+        $result = $this->inventoryService->transfer($data);
+        if (!$result->isSuccessCode()) {
+            return $this->responseFail(message: $result->getMessage());
+        }
+        return $this->responseSuccess(message: $result->getMessage());
+    }
+
+    public function importInventory(Request $request)
+    {
+        // FE actionInventoryImport is a stub; accept either a file upload or a JSON items payload.
+        $data = $request->validate([
+            'store_id' => 'required|string',
+            'file' => 'nullable|file|mimes:csv,xlsx,txt',
+            'items' => 'nullable|array',
+            'items.*.sku_id' => 'required_with:items|string',
+            'items.*.qty' => 'required_with:items|integer|min:0',
+        ]);
+        if (empty($data['file']) && empty($data['items'])) {
+            return $this->responseFail(message: 'Cần truyền file hoặc danh sách items');
+        }
+        $result = $this->inventoryService->import($data);
+        if (!$result->isSuccessCode()) {
+            return $this->responseFail(message: $result->getMessage());
+        }
+        return $this->responseSuccess(message: $result->getMessage());
+    }
 }

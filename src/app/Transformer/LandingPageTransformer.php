@@ -14,14 +14,14 @@ class LandingPageTransformer
     {
         $result = [];
         foreach ($items as $b) {
-            $imgD = $b['image_desktop'] ?? null;
-            $imgM = $b['image_mobile'] ?? null;
+            $imgD = FileRepositoryTransformer::convertRaw($b['image_desktop'] ?? null);
+            $imgM = FileRepositoryTransformer::convertRaw($b['image_mobile'] ?? null);
             $result[] = [
                 'id' => BaseTransformer::convertIdToString($b['_id'] ?? null),
                 'title' => $b['title'] ?? null,
                 'link_url' => $b['link_url'] ?? null,
-                'image_desktop_url' => $imgD['url'] ?? null,
-                'image_mobile_url' => $imgM['url'] ?? null,
+                'image_desktop_url' => $imgD['src'] ?? null,
+                'image_mobile_url' => $imgM['src'] ?? null,
             ];
         }
         return $result;
@@ -31,12 +31,12 @@ class LandingPageTransformer
     {
         $result = [];
         foreach ($items as $b) {
-            $imgD = $b['image_desktop'] ?? null;
+            $imgD = FileRepositoryTransformer::convertRaw($b['image_desktop'] ?? null);
             $result[] = [
                 'id' => BaseTransformer::convertIdToString($b['_id'] ?? null),
                 'title' => $b['title'] ?? null,
                 'link_url' => $b['link_url'] ?? null,
-                'image_url' => $imgD['url'] ?? null,
+                'image_url' => $imgD['src'] ?? null,
             ];
         }
         return $result;
@@ -61,12 +61,12 @@ class LandingPageTransformer
     {
         $result = [];
         foreach ($items as $c) {
-            $cover = $c['cover'] ?? null;
+            $cover = FileRepositoryTransformer::convertRaw($c['cover'] ?? null);
             $result[] = [
                 'id' => BaseTransformer::convertIdToString($c['_id'] ?? null),
                 'name' => $c['name'] ?? null,
                 'slug' => $c['slug'] ?? null,
-                'cover_url' => $cover['url'] ?? null,
+                'cover_url' => $cover['src'] ?? null,
                 'is_wedding' => (bool) ($c['is_wedding'] ?? false),
                 'product_count' => (int) ($c['product_count'] ?? 0),
             ];
@@ -78,12 +78,14 @@ class LandingPageTransformer
     {
         $result = [];
         foreach ($items as $b) {
-            $logo = $b['logo'] ?? null;
+            $logo = FileRepositoryTransformer::convertRaw($b['logo'] ?? null);
+            $cover = FileRepositoryTransformer::convertRaw($b['cover'] ?? null);
             $result[] = [
                 'id' => BaseTransformer::convertIdToString($b['_id'] ?? null),
                 'name' => $b['name'] ?? null,
                 'slug' => $b['slug'] ?? null,
-                'logo_url' => $logo['url'] ?? null,
+                'logo_url' => $logo['src'] ?? null,
+                'cover_url' => $cover['src'] ?? null,
             ];
         }
         return $result;
@@ -125,11 +127,13 @@ class LandingPageTransformer
         $result = [];
         foreach ($jewelryLines as $row) {
             $line = $row['line'];
+            $banner = FileRepositoryTransformer::convertRaw($line['banner'] ?? null);
             $result[] = [
                 'id' => BaseTransformer::convertIdToString($line['_id'] ?? null),
                 'name' => $line['name'] ?? null,
                 'slug' => $line['slug'] ?? null,
                 'short_description' => $line['short_description'] ?? null,
+                'banner_url' => $banner['src'] ?? null,
                 'products' => ProductRepositoryTransformer::getProductList($row['products']),
             ];
         }

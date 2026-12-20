@@ -4,6 +4,7 @@ namespace App\Http\Controllers\V1\Commerce;
 
 use App\Helpers\MongoDBHelper;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\V1\Commerce\Customer\UpdateCustomerRequest;
 use App\Models\Customer;
 use App\Repositories\CustomerRepositoryInterface;
 use App\Services\V1\Commerce\CustomerService;
@@ -44,13 +45,13 @@ class CustomerController extends Controller
         return $this->responseSuccess(['customer' => CustomerRepositoryTransformer::convertDetail($c)]);
     }
 
-    public function updateCustomer(string $_id, Request $request)
+    public function updateCustomer(string $_id, UpdateCustomerRequest $request)
     {
         $c = $this->getById($_id);
         if (!$c) {
             return $this->responseFail(message: 'Khách hàng không tồn tại', statusCode: 404);
         }
-        $result = $this->service->updateCustomer($c, $request->all());
+        $result = $this->service->updateCustomer($c, $request->validated());
         if (!$result->isSuccessCode()) {
             return $this->responseFail(message: $result->getMessage());
         }

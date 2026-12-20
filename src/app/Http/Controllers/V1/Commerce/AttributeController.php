@@ -4,6 +4,8 @@ namespace App\Http\Controllers\V1\Commerce;
 
 use App\Helpers\MongoDBHelper;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\V1\Commerce\Attribute\CreateAttributeRequest;
+use App\Http\Requests\V1\Commerce\Attribute\UpdateAttributeRequest;
 use App\Models\Attribute;
 use App\Repositories\AttributeRepositoryInterface;
 use App\Services\V1\Commerce\AttributeService;
@@ -37,20 +39,9 @@ class AttributeController extends Controller
         return $this->responseSuccess(['attribute' => AttributeRepositoryTransformer::convertDetail($a)]);
     }
 
-    public function createAttribute(Request $request)
+    public function createAttribute(CreateAttributeRequest $request)
     {
-        $data = $request->validate([
-            'code' => 'nullable|string|max:50',
-            'name' => 'required|string|max:200',
-            'input_type' => 'nullable|string|in:select,multiselect,number,decimal,text,boolean',
-            'unit' => 'nullable|string|max:50',
-            'options' => 'nullable|array',
-            'is_filterable' => 'nullable|boolean',
-            'is_visible_on_detail' => 'nullable|boolean',
-            'is_variant_axis' => 'nullable|boolean',
-            'filter_display' => 'nullable|string',
-            'sort' => 'nullable|integer',
-        ]);
+        $data = $request->validated();
         $result = $this->service->createAttribute($data);
         if (!$result->isSuccess()) {
             return $this->responseFail(message: $result->getMessage());
@@ -58,13 +49,13 @@ class AttributeController extends Controller
         return $this->responseSuccess(data: $result->getData(), message: $result->getMessage());
     }
 
-    public function updateAttribute(string $_id, Request $request)
+    public function updateAttribute(string $_id, UpdateAttributeRequest $request)
     {
         $a = $this->getById($_id);
         if (!$a) {
             return $this->responseFail(message: 'Thuộc tính không tồn tại', statusCode: 404);
         }
-        $result = $this->service->updateAttribute($a, $request->all());
+        $result = $this->service->updateAttribute($a, $request->validated());
         if (!$result->isSuccessCode()) {
             return $this->responseFail(message: $result->getMessage());
         }

@@ -4,6 +4,8 @@ namespace App\Http\Controllers\V1\Commerce;
 
 use App\Helpers\MongoDBHelper;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\V1\Commerce\Collection\CreateCollectionRequest;
+use App\Http\Requests\V1\Commerce\Collection\UpdateCollectionRequest;
 use App\Models\ProductCollection;
 use App\Repositories\CollectionRepositoryInterface;
 use App\Services\V1\Commerce\CollectionService;
@@ -29,6 +31,17 @@ class CollectionController extends Controller
         return $this->responseSuccess($result->getResult());
     }
 
+    public function getCollectionFilter(Request $request)
+    {
+        $params = $request->validate([
+            'query' => 'nullable|string|max:200',
+            'status' => 'nullable|string|max:50',
+            'brand_id' => 'nullable|string',
+        ]);
+        $result = $this->collectionService->getCollectionFilter($params);
+        return $this->responseSuccess($result->getResult());
+    }
+
     public function getCollectionDetail(string $_id)
     {
         $c = $this->getById($_id);
@@ -38,22 +51,9 @@ class CollectionController extends Controller
         return $this->responseSuccess(['collection' => CollectionRepositoryTransformer::convertDetail($c)]);
     }
 
-    public function createCollection(Request $request)
+    public function createCollection(CreateCollectionRequest $request)
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200',
-            'brand_id' => 'nullable|string',
-            'description' => 'nullable|string',
-            'cover_file_id' => 'nullable|string',
-            'banner_file_ids' => 'nullable|array',
-            'launch_date' => 'nullable|integer',
-            'is_wedding' => 'nullable|boolean',
-            'is_new_badge' => 'nullable|boolean',
-            'sort' => 'nullable|integer',
-            'status' => 'nullable|string|in:draft,active,inactive',
-            'seo' => 'nullable|array',
-        ]);
+        $data = $request->validated();
         $result = $this->collectionService->createCollection($data);
         if (!$result->isSuccess()) {
             return $this->responseFail(message: $result->getMessage());
@@ -61,13 +61,13 @@ class CollectionController extends Controller
         return $this->responseSuccess(data: $result->getData(), message: $result->getMessage());
     }
 
-    public function updateCollection(string $_id, Request $request)
+    public function updateCollection(string $_id, UpdateCollectionRequest $request)
     {
         $c = $this->getById($_id);
         if (!$c) {
             return $this->responseFail(message: 'BST không tồn tại', statusCode: 404);
         }
-        $result = $this->collectionService->updateCollection($c, $request->all());
+        $result = $this->collectionService->updateCollection($c, $request->validated());
         if (!$result->isSuccessCode()) {
             return $this->responseFail(message: $result->getMessage());
         }

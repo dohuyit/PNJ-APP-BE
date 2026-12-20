@@ -53,6 +53,22 @@ class RoleRepository extends BaseRepository implements RoleRepositoryInterface
         return $result;
     }
 
+    /** Dropdown: {id, name} list for FE pickers. */
+    public function getRoleFilter(array $filter = []): Collection
+    {
+        $match = [];
+        if (!empty($filter['query'])) {
+            $match['$or'] = [['name' => MongoDBHelper::safeRegex($filter['query'])]];
+        }
+        $pipeline = [
+            ['$match' => (object) $match],
+            ['$project' => ['_id' => 1, 'name' => 1]],
+            ['$sort' => ['name' => 1]],
+            ['$limit' => 50],
+        ];
+        return collect(DB::table('roles')->raw(fn($c) => $c->aggregate($pipeline)));
+    }
+
     /** Danh sách vai trò kèm số người dùng (users.role_id, bỏ qua user đã xoá) */
     public function getRoleList(array $filter = []): Collection
     {

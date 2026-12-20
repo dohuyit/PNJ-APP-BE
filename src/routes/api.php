@@ -50,6 +50,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
     ## Brand
     Route::get('v1/commerce/brand/list', [\App\Http\Controllers\V1\Commerce\BrandController::class, 'getBrandList']);
+    Route::get('v1/commerce/brand/filter', [\App\Http\Controllers\V1\Commerce\BrandController::class, 'getBrandFilter']);
     Route::get('v1/commerce/brand/{_id}/detail', [\App\Http\Controllers\V1\Commerce\BrandController::class, 'getBrandDetail']);
     Route::post('v1/commerce/brand/create', [\App\Http\Controllers\V1\Commerce\BrandController::class, 'createBrand']);
     Route::post('v1/commerce/brand/{_id}/update', [\App\Http\Controllers\V1\Commerce\BrandController::class, 'updateBrand']);
@@ -66,6 +67,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
     ## Collection
     Route::get('v1/commerce/collection/list', [\App\Http\Controllers\V1\Commerce\CollectionController::class, 'getCollectionList']);
+    Route::get('v1/commerce/collection/filter', [\App\Http\Controllers\V1\Commerce\CollectionController::class, 'getCollectionFilter']);
     Route::get('v1/commerce/collection/{_id}/detail', [\App\Http\Controllers\V1\Commerce\CollectionController::class, 'getCollectionDetail']);
     Route::post('v1/commerce/collection/create', [\App\Http\Controllers\V1\Commerce\CollectionController::class, 'createCollection']);
     Route::post('v1/commerce/collection/{_id}/update', [\App\Http\Controllers\V1\Commerce\CollectionController::class, 'updateCollection']);
@@ -73,6 +75,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
     ## ProductLine
     Route::get('v1/commerce/product-line/list', [\App\Http\Controllers\V1\Commerce\ProductLineController::class, 'getProductLineList']);
+    Route::get('v1/commerce/product-line/filter', [\App\Http\Controllers\V1\Commerce\ProductLineController::class, 'getProductLineFilter']);
     Route::get('v1/commerce/product-line/{_id}/detail', [\App\Http\Controllers\V1\Commerce\ProductLineController::class, 'getProductLineDetail']);
     Route::post('v1/commerce/product-line/create', [\App\Http\Controllers\V1\Commerce\ProductLineController::class, 'createProductLine']);
     Route::post('v1/commerce/product-line/{_id}/update', [\App\Http\Controllers\V1\Commerce\ProductLineController::class, 'updateProductLine']);
@@ -195,4 +198,306 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
     Route::get('v1/commerce/dashboard/revenue-series', [\App\Http\Controllers\V1\Commerce\DashboardController::class, 'getRevenueSeries']);
     Route::get('v1/commerce/dashboard/top-products', [\App\Http\Controllers\V1\Commerce\DashboardController::class, 'getTopProducts']);
     Route::get('v1/commerce/dashboard/order-status-breakdown', [\App\Http\Controllers\V1\Commerce\DashboardController::class, 'getOrderStatusBreakdown']);
+
+    ## =========================================================================
+    ## Commerce — forward-defined modules scaffolded 2026-12-06 (see docs/scaffold-brief-2026-12-06.md)
+    ## Business logic is skeleton — every module has `// TODO:` comments on non-trivial branches.
+    ## =========================================================================
+
+    ## Bank
+    Route::get('v1/commerce/bank/list',                   [\App\Http\Controllers\V1\Commerce\BankController::class, 'getBankList']);
+    Route::get('v1/commerce/bank/status/count',           [\App\Http\Controllers\V1\Commerce\BankController::class, 'getBankStatusCount']);
+    Route::get('v1/commerce/bank/filter',                 [\App\Http\Controllers\V1\Commerce\BankController::class, 'getBankFilter']);
+    Route::get('v1/commerce/bank/{_id}/detail',           [\App\Http\Controllers\V1\Commerce\BankController::class, 'getBankDetail']);
+    Route::post('v1/commerce/bank/create',                [\App\Http\Controllers\V1\Commerce\BankController::class, 'createBank']);
+    Route::post('v1/commerce/bank/{_id}/update',          [\App\Http\Controllers\V1\Commerce\BankController::class, 'updateBank']);
+    Route::post('v1/commerce/bank/{_id}/change-status',   [\App\Http\Controllers\V1\Commerce\BankController::class, 'changeBankStatus']);
+    Route::post('v1/commerce/bank/{_id}/delete',          [\App\Http\Controllers\V1\Commerce\BankController::class, 'deleteBank']);
+
+    ## Document
+    Route::get('v1/commerce/document/list',               [\App\Http\Controllers\V1\Commerce\DocumentController::class, 'getDocumentList']);
+    Route::get('v1/commerce/document/filter',             [\App\Http\Controllers\V1\Commerce\DocumentController::class, 'getDocumentFilter']);
+    Route::get('v1/commerce/document/{_id}/detail',       [\App\Http\Controllers\V1\Commerce\DocumentController::class, 'getDocumentDetail']);
+    Route::post('v1/commerce/document/create',            [\App\Http\Controllers\V1\Commerce\DocumentController::class, 'createDocument']);
+    Route::post('v1/commerce/document/{_id}/update',      [\App\Http\Controllers\V1\Commerce\DocumentController::class, 'updateDocument']);
+    Route::post('v1/commerce/document/{_id}/delete',      [\App\Http\Controllers\V1\Commerce\DocumentController::class, 'deleteDocument']);
+
+    ## Region
+    Route::get('v1/commerce/region/list',                 [\App\Http\Controllers\V1\Commerce\RegionController::class, 'getRegionList']);
+    Route::get('v1/commerce/region/filter',               [\App\Http\Controllers\V1\Commerce\RegionController::class, 'getRegionFilter']);
+    Route::get('v1/commerce/region/{_id}/detail',         [\App\Http\Controllers\V1\Commerce\RegionController::class, 'getRegionDetail']);
+    Route::post('v1/commerce/region/create',              [\App\Http\Controllers\V1\Commerce\RegionController::class, 'createRegion']);
+    Route::post('v1/commerce/region/{_id}/update',        [\App\Http\Controllers\V1\Commerce\RegionController::class, 'updateRegion']);
+    Route::post('v1/commerce/region/{_id}/delete',        [\App\Http\Controllers\V1\Commerce\RegionController::class, 'deleteRegion']);
+
+    ## UrlRedirect
+    Route::get('v1/commerce/url-redirect/list',                 [\App\Http\Controllers\V1\Commerce\UrlRedirectController::class, 'getUrlRedirectList']);
+    Route::get('v1/commerce/url-redirect/status/count',         [\App\Http\Controllers\V1\Commerce\UrlRedirectController::class, 'getUrlRedirectStatusCount']);
+    Route::get('v1/commerce/url-redirect/filter',               [\App\Http\Controllers\V1\Commerce\UrlRedirectController::class, 'getUrlRedirectFilter']);
+    Route::get('v1/commerce/url-redirect/{_id}/detail',         [\App\Http\Controllers\V1\Commerce\UrlRedirectController::class, 'getUrlRedirectDetail']);
+    Route::post('v1/commerce/url-redirect/create',              [\App\Http\Controllers\V1\Commerce\UrlRedirectController::class, 'createUrlRedirect']);
+    Route::post('v1/commerce/url-redirect/{_id}/update',        [\App\Http\Controllers\V1\Commerce\UrlRedirectController::class, 'updateUrlRedirect']);
+    Route::post('v1/commerce/url-redirect/{_id}/change-status', [\App\Http\Controllers\V1\Commerce\UrlRedirectController::class, 'changeUrlRedirectStatus']);
+    Route::post('v1/commerce/url-redirect/{_id}/delete',        [\App\Http\Controllers\V1\Commerce\UrlRedirectController::class, 'deleteUrlRedirect']);
+
+    ## SizeGuide
+    Route::get('v1/commerce/size-guide/list',             [\App\Http\Controllers\V1\Commerce\SizeGuideController::class, 'getSizeGuideList']);
+    Route::get('v1/commerce/size-guide/{_id}/detail',     [\App\Http\Controllers\V1\Commerce\SizeGuideController::class, 'getSizeGuideDetail']);
+    Route::post('v1/commerce/size-guide/create',          [\App\Http\Controllers\V1\Commerce\SizeGuideController::class, 'createSizeGuide']);
+    Route::post('v1/commerce/size-guide/{_id}/update',    [\App\Http\Controllers\V1\Commerce\SizeGuideController::class, 'updateSizeGuide']);
+    Route::post('v1/commerce/size-guide/{_id}/delete',    [\App\Http\Controllers\V1\Commerce\SizeGuideController::class, 'deleteSizeGuide']);
+
+    ## Consent (append-only + read)
+    Route::get('v1/commerce/consent/list',                [\App\Http\Controllers\V1\Commerce\ConsentController::class, 'getConsentList']);
+    Route::get('v1/commerce/consent/filter',              [\App\Http\Controllers\V1\Commerce\ConsentController::class, 'getConsentFilter']);
+    Route::get('v1/commerce/consent/{_id}/detail',        [\App\Http\Controllers\V1\Commerce\ConsentController::class, 'getConsentDetail']);
+    Route::post('v1/commerce/consent/{_id}/revoke',       [\App\Http\Controllers\V1\Commerce\ConsentController::class, 'revokeConsent']);
+    Route::get('v1/commerce/consent/export',              [\App\Http\Controllers\V1\Commerce\ConsentController::class, 'exportConsent']);
+
+    ## HomeSection
+    Route::get('v1/commerce/home-section/list',                 [\App\Http\Controllers\V1\Commerce\HomeSectionController::class, 'getHomeSectionList']);
+    Route::get('v1/commerce/home-section/{_id}/detail',         [\App\Http\Controllers\V1\Commerce\HomeSectionController::class, 'getHomeSectionDetail']);
+    Route::post('v1/commerce/home-section/create',              [\App\Http\Controllers\V1\Commerce\HomeSectionController::class, 'createHomeSection']);
+    Route::post('v1/commerce/home-section/{_id}/update',        [\App\Http\Controllers\V1\Commerce\HomeSectionController::class, 'updateHomeSection']);
+    Route::post('v1/commerce/home-section/{_id}/change-status', [\App\Http\Controllers\V1\Commerce\HomeSectionController::class, 'changeHomeSectionStatus']);
+    Route::post('v1/commerce/home-section/reorder',             [\App\Http\Controllers\V1\Commerce\HomeSectionController::class, 'reorderHomeSections']);
+    Route::post('v1/commerce/home-section/{_id}/delete',        [\App\Http\Controllers\V1\Commerce\HomeSectionController::class, 'deleteHomeSection']);
+
+    ## LandingPage
+    Route::get('v1/commerce/landing-page/list',                  [\App\Http\Controllers\V1\Commerce\LandingPageController::class, 'getLandingPageList']);
+    Route::get('v1/commerce/landing-page/status/count',          [\App\Http\Controllers\V1\Commerce\LandingPageController::class, 'getLandingPageStatusCount']);
+    Route::get('v1/commerce/landing-page/{_id}/detail',          [\App\Http\Controllers\V1\Commerce\LandingPageController::class, 'getLandingPageDetail']);
+    Route::post('v1/commerce/landing-page/create',               [\App\Http\Controllers\V1\Commerce\LandingPageController::class, 'createLandingPage']);
+    Route::post('v1/commerce/landing-page/{_id}/update',         [\App\Http\Controllers\V1\Commerce\LandingPageController::class, 'updateLandingPage']);
+    Route::post('v1/commerce/landing-page/{_id}/change-status',  [\App\Http\Controllers\V1\Commerce\LandingPageController::class, 'changeLandingPageStatus']);
+    Route::post('v1/commerce/landing-page/{_id}/duplicate',      [\App\Http\Controllers\V1\Commerce\LandingPageController::class, 'duplicateLandingPage']);
+    Route::post('v1/commerce/landing-page/{_id}/publish',        [\App\Http\Controllers\V1\Commerce\LandingPageController::class, 'publishLandingPage']);
+    Route::post('v1/commerce/landing-page/{_id}/delete',         [\App\Http\Controllers\V1\Commerce\LandingPageController::class, 'deleteLandingPage']);
+
+    ## MembershipTier
+    Route::get('v1/commerce/membership-tier/list',              [\App\Http\Controllers\V1\Commerce\MembershipTierController::class, 'getMembershipTierList']);
+    Route::get('v1/commerce/membership-tier/{_id}/detail',      [\App\Http\Controllers\V1\Commerce\MembershipTierController::class, 'getMembershipTierDetail']);
+    Route::post('v1/commerce/membership-tier/create',           [\App\Http\Controllers\V1\Commerce\MembershipTierController::class, 'createMembershipTier']);
+    Route::post('v1/commerce/membership-tier/{_id}/update',     [\App\Http\Controllers\V1\Commerce\MembershipTierController::class, 'updateMembershipTier']);
+    Route::post('v1/commerce/membership-tier/reorder',          [\App\Http\Controllers\V1\Commerce\MembershipTierController::class, 'reorderMembershipTiers']);
+    Route::post('v1/commerce/membership-tier/{_id}/delete',     [\App\Http\Controllers\V1\Commerce\MembershipTierController::class, 'deleteMembershipTier']);
+
+    ## Coupon
+    Route::get('v1/commerce/coupon/list',                 [\App\Http\Controllers\V1\Commerce\CouponController::class, 'getCouponList']);
+    Route::get('v1/commerce/coupon/status/count',         [\App\Http\Controllers\V1\Commerce\CouponController::class, 'getCouponStatusCount']);
+    Route::get('v1/commerce/coupon/filter',               [\App\Http\Controllers\V1\Commerce\CouponController::class, 'getCouponFilter']);
+    Route::get('v1/commerce/coupon/{_id}/detail',         [\App\Http\Controllers\V1\Commerce\CouponController::class, 'getCouponDetail']);
+    Route::post('v1/commerce/coupon/create',              [\App\Http\Controllers\V1\Commerce\CouponController::class, 'createCoupon']);
+    Route::post('v1/commerce/coupon/{_id}/update',        [\App\Http\Controllers\V1\Commerce\CouponController::class, 'updateCoupon']);
+    Route::post('v1/commerce/coupon/{_id}/change-status', [\App\Http\Controllers\V1\Commerce\CouponController::class, 'changeCouponStatus']);
+    Route::post('v1/commerce/coupon/{_id}/duplicate',     [\App\Http\Controllers\V1\Commerce\CouponController::class, 'duplicateCoupon']);
+    Route::post('v1/commerce/coupon/{_id}/delete',        [\App\Http\Controllers\V1\Commerce\CouponController::class, 'deleteCoupon']);
+
+    ## CouponUsage (read-only)
+    Route::get('v1/commerce/coupon-usage/list',           [\App\Http\Controllers\V1\Commerce\CouponUsageController::class, 'getCouponUsageList']);
+    Route::get('v1/commerce/coupon-usage/filter',         [\App\Http\Controllers\V1\Commerce\CouponUsageController::class, 'getCouponUsageFilter']);
+    Route::get('v1/commerce/coupon-usage/{_id}/detail',   [\App\Http\Controllers\V1\Commerce\CouponUsageController::class, 'getCouponUsageDetail']);
+
+    ## GiftCard
+    Route::get('v1/commerce/gift-card/list',               [\App\Http\Controllers\V1\Commerce\GiftCardController::class, 'getGiftCardList']);
+    Route::get('v1/commerce/gift-card/status/count',       [\App\Http\Controllers\V1\Commerce\GiftCardController::class, 'getGiftCardStatusCount']);
+    Route::get('v1/commerce/gift-card/filter',             [\App\Http\Controllers\V1\Commerce\GiftCardController::class, 'getGiftCardFilter']);
+    Route::get('v1/commerce/gift-card/{_id}/detail',       [\App\Http\Controllers\V1\Commerce\GiftCardController::class, 'getGiftCardDetail']);
+    Route::post('v1/commerce/gift-card/create',            [\App\Http\Controllers\V1\Commerce\GiftCardController::class, 'createGiftCard']);
+    Route::post('v1/commerce/gift-card/{_id}/update',      [\App\Http\Controllers\V1\Commerce\GiftCardController::class, 'updateGiftCard']);
+    Route::post('v1/commerce/gift-card/{_id}/change-status', [\App\Http\Controllers\V1\Commerce\GiftCardController::class, 'changeGiftCardStatus']);
+    Route::post('v1/commerce/gift-card/{_id}/resend',      [\App\Http\Controllers\V1\Commerce\GiftCardController::class, 'resendGiftCard']);
+    Route::post('v1/commerce/gift-card/{_id}/delete',      [\App\Http\Controllers\V1\Commerce\GiftCardController::class, 'deleteGiftCard']);
+
+    ## InstallmentPlan
+    Route::get('v1/commerce/installment-plan/list',                 [\App\Http\Controllers\V1\Commerce\InstallmentPlanController::class, 'getInstallmentPlanList']);
+    Route::get('v1/commerce/installment-plan/filter',               [\App\Http\Controllers\V1\Commerce\InstallmentPlanController::class, 'getInstallmentPlanFilter']);
+    Route::get('v1/commerce/installment-plan/{_id}/detail',         [\App\Http\Controllers\V1\Commerce\InstallmentPlanController::class, 'getInstallmentPlanDetail']);
+    Route::post('v1/commerce/installment-plan/create',              [\App\Http\Controllers\V1\Commerce\InstallmentPlanController::class, 'createInstallmentPlan']);
+    Route::post('v1/commerce/installment-plan/{_id}/update',        [\App\Http\Controllers\V1\Commerce\InstallmentPlanController::class, 'updateInstallmentPlan']);
+    Route::post('v1/commerce/installment-plan/{_id}/change-status', [\App\Http\Controllers\V1\Commerce\InstallmentPlanController::class, 'changeInstallmentPlanStatus']);
+    Route::post('v1/commerce/installment-plan/{_id}/delete',        [\App\Http\Controllers\V1\Commerce\InstallmentPlanController::class, 'deleteInstallmentPlan']);
+
+    ## Wishlist
+    Route::get('v1/commerce/wishlist/list',               [\App\Http\Controllers\V1\Commerce\WishlistController::class, 'getWishlistList']);
+    Route::get('v1/commerce/wishlist/filter',             [\App\Http\Controllers\V1\Commerce\WishlistController::class, 'getWishlistFilter']);
+    Route::post('v1/commerce/wishlist/{_id}/delete',      [\App\Http\Controllers\V1\Commerce\WishlistController::class, 'deleteWishlist']);
+
+    ## PaymentMethod
+    Route::get('v1/commerce/payment-method/list',                 [\App\Http\Controllers\V1\Commerce\PaymentMethodController::class, 'getPaymentMethodList']);
+    Route::get('v1/commerce/payment-method/filter',               [\App\Http\Controllers\V1\Commerce\PaymentMethodController::class, 'getPaymentMethodFilter']);
+    Route::get('v1/commerce/payment-method/{_id}/detail',         [\App\Http\Controllers\V1\Commerce\PaymentMethodController::class, 'getPaymentMethodDetail']);
+    Route::post('v1/commerce/payment-method/create',              [\App\Http\Controllers\V1\Commerce\PaymentMethodController::class, 'createPaymentMethod']);
+    Route::post('v1/commerce/payment-method/{_id}/update',        [\App\Http\Controllers\V1\Commerce\PaymentMethodController::class, 'updatePaymentMethod']);
+    Route::post('v1/commerce/payment-method/{_id}/change-status', [\App\Http\Controllers\V1\Commerce\PaymentMethodController::class, 'changePaymentMethodStatus']);
+    Route::post('v1/commerce/payment-method/reorder',             [\App\Http\Controllers\V1\Commerce\PaymentMethodController::class, 'reorderPaymentMethods']);
+    Route::post('v1/commerce/payment-method/{_id}/delete',        [\App\Http\Controllers\V1\Commerce\PaymentMethodController::class, 'deletePaymentMethod']);
+
+    ## PaymentTransaction (read + gateway ops)
+    Route::get('v1/commerce/payment-transaction/list',             [\App\Http\Controllers\V1\Commerce\PaymentTransactionController::class, 'getPaymentTransactionList']);
+    Route::get('v1/commerce/payment-transaction/status/count',     [\App\Http\Controllers\V1\Commerce\PaymentTransactionController::class, 'getPaymentTransactionStatusCount']);
+    Route::get('v1/commerce/payment-transaction/filter',           [\App\Http\Controllers\V1\Commerce\PaymentTransactionController::class, 'getPaymentTransactionFilter']);
+    Route::get('v1/commerce/payment-transaction/{_id}/detail',     [\App\Http\Controllers\V1\Commerce\PaymentTransactionController::class, 'getPaymentTransactionDetail']);
+    Route::post('v1/commerce/payment-transaction/{_id}/refund',    [\App\Http\Controllers\V1\Commerce\PaymentTransactionController::class, 'refundPaymentTransaction']);
+    Route::post('v1/commerce/payment-transaction/{_id}/capture',   [\App\Http\Controllers\V1\Commerce\PaymentTransactionController::class, 'capturePaymentTransaction']);
+    Route::post('v1/commerce/payment-transaction/{_id}/void',      [\App\Http\Controllers\V1\Commerce\PaymentTransactionController::class, 'voidPaymentTransaction']);
+
+    ## EInvoice
+    Route::get('v1/commerce/e-invoice/list',              [\App\Http\Controllers\V1\Commerce\EInvoiceController::class, 'getEInvoiceList']);
+    Route::get('v1/commerce/e-invoice/status/count',      [\App\Http\Controllers\V1\Commerce\EInvoiceController::class, 'getEInvoiceStatusCount']);
+    Route::get('v1/commerce/e-invoice/filter',            [\App\Http\Controllers\V1\Commerce\EInvoiceController::class, 'getEInvoiceFilter']);
+    Route::get('v1/commerce/e-invoice/{_id}/detail',      [\App\Http\Controllers\V1\Commerce\EInvoiceController::class, 'getEInvoiceDetail']);
+    Route::post('v1/commerce/e-invoice/create',           [\App\Http\Controllers\V1\Commerce\EInvoiceController::class, 'createEInvoice']);
+    Route::post('v1/commerce/e-invoice/{_id}/update',     [\App\Http\Controllers\V1\Commerce\EInvoiceController::class, 'updateEInvoice']);
+    Route::post('v1/commerce/e-invoice/{_id}/issue',      [\App\Http\Controllers\V1\Commerce\EInvoiceController::class, 'issueEInvoice']);
+    Route::post('v1/commerce/e-invoice/{_id}/cancel',     [\App\Http\Controllers\V1\Commerce\EInvoiceController::class, 'cancelEInvoice']);
+    Route::post('v1/commerce/e-invoice/{_id}/resend',     [\App\Http\Controllers\V1\Commerce\EInvoiceController::class, 'resendEInvoice']);
+
+    ## LoyaltyTransaction
+    Route::get('v1/commerce/loyalty-transaction/list',             [\App\Http\Controllers\V1\Commerce\LoyaltyTransactionController::class, 'getLoyaltyTransactionList']);
+    Route::get('v1/commerce/loyalty-transaction/status/count',     [\App\Http\Controllers\V1\Commerce\LoyaltyTransactionController::class, 'getLoyaltyTransactionStatusCount']);
+    Route::get('v1/commerce/loyalty-transaction/filter',           [\App\Http\Controllers\V1\Commerce\LoyaltyTransactionController::class, 'getLoyaltyTransactionFilter']);
+    Route::get('v1/commerce/loyalty-transaction/{_id}/detail',     [\App\Http\Controllers\V1\Commerce\LoyaltyTransactionController::class, 'getLoyaltyTransactionDetail']);
+    Route::post('v1/commerce/loyalty-transaction/create',          [\App\Http\Controllers\V1\Commerce\LoyaltyTransactionController::class, 'createLoyaltyTransaction']);
+    Route::post('v1/commerce/loyalty-transaction/{_id}/reverse',   [\App\Http\Controllers\V1\Commerce\LoyaltyTransactionController::class, 'reverseLoyaltyTransaction']);
+
+    ## ActivityLog (read-only)
+    Route::get('v1/commerce/activity-log/list',           [\App\Http\Controllers\V1\Commerce\ActivityLogController::class, 'getActivityLogList']);
+    Route::get('v1/commerce/activity-log/filter',         [\App\Http\Controllers\V1\Commerce\ActivityLogController::class, 'getActivityLogFilter']);
+    Route::get('v1/commerce/activity-log/{_id}/detail',   [\App\Http\Controllers\V1\Commerce\ActivityLogController::class, 'getActivityLogDetail']);
+
+    ## NotificationTemplate
+    Route::get('v1/commerce/notification-template/list',                 [\App\Http\Controllers\V1\Commerce\NotificationTemplateController::class, 'getNotificationTemplateList']);
+    Route::get('v1/commerce/notification-template/filter',               [\App\Http\Controllers\V1\Commerce\NotificationTemplateController::class, 'getNotificationTemplateFilter']);
+    Route::get('v1/commerce/notification-template/{_id}/detail',         [\App\Http\Controllers\V1\Commerce\NotificationTemplateController::class, 'getNotificationTemplateDetail']);
+    Route::post('v1/commerce/notification-template/create',              [\App\Http\Controllers\V1\Commerce\NotificationTemplateController::class, 'createNotificationTemplate']);
+    Route::post('v1/commerce/notification-template/{_id}/update',        [\App\Http\Controllers\V1\Commerce\NotificationTemplateController::class, 'updateNotificationTemplate']);
+    Route::post('v1/commerce/notification-template/{_id}/change-status', [\App\Http\Controllers\V1\Commerce\NotificationTemplateController::class, 'changeNotificationTemplateStatus']);
+    Route::post('v1/commerce/notification-template/{_id}/test-send',     [\App\Http\Controllers\V1\Commerce\NotificationTemplateController::class, 'testSendNotificationTemplate']);
+    Route::post('v1/commerce/notification-template/{_id}/delete',        [\App\Http\Controllers\V1\Commerce\NotificationTemplateController::class, 'deleteNotificationTemplate']);
+
+    ## NotificationLog (read-mostly)
+    Route::get('v1/commerce/notification-log/list',               [\App\Http\Controllers\V1\Commerce\NotificationLogController::class, 'getNotificationLogList']);
+    Route::get('v1/commerce/notification-log/status/count',       [\App\Http\Controllers\V1\Commerce\NotificationLogController::class, 'getNotificationLogStatusCount']);
+    Route::get('v1/commerce/notification-log/filter',             [\App\Http\Controllers\V1\Commerce\NotificationLogController::class, 'getNotificationLogFilter']);
+    Route::get('v1/commerce/notification-log/{_id}/detail',       [\App\Http\Controllers\V1\Commerce\NotificationLogController::class, 'getNotificationLogDetail']);
+    Route::post('v1/commerce/notification-log/{_id}/resend',      [\App\Http\Controllers\V1\Commerce\NotificationLogController::class, 'resendNotificationLog']);
+
+    ## Menu
+    Route::get('v1/commerce/menu/list',                   [\App\Http\Controllers\V1\Commerce\MenuController::class, 'getMenuList']);
+    Route::get('v1/commerce/menu/{_id}/detail',           [\App\Http\Controllers\V1\Commerce\MenuController::class, 'getMenuDetail']);
+    Route::post('v1/commerce/menu/create',                [\App\Http\Controllers\V1\Commerce\MenuController::class, 'createMenu']);
+    Route::post('v1/commerce/menu/{_id}/update',          [\App\Http\Controllers\V1\Commerce\MenuController::class, 'updateMenu']);
+    Route::post('v1/commerce/menu/{_id}/delete',          [\App\Http\Controllers\V1\Commerce\MenuController::class, 'deleteMenu']);
+
+    ## Ecard Template
+    Route::get('v1/commerce/ecard/template/list',            [\App\Http\Controllers\V1\Commerce\EcardTemplateController::class, 'getEcardTemplateList']);
+    Route::get('v1/commerce/ecard/template/filter',          [\App\Http\Controllers\V1\Commerce\EcardTemplateController::class, 'getEcardTemplateFilter']);
+    Route::get('v1/commerce/ecard/template/{_id}/detail',    [\App\Http\Controllers\V1\Commerce\EcardTemplateController::class, 'getEcardTemplateDetail']);
+    Route::post('v1/commerce/ecard/template/create',         [\App\Http\Controllers\V1\Commerce\EcardTemplateController::class, 'createEcardTemplate']);
+    Route::post('v1/commerce/ecard/template/{_id}/update',   [\App\Http\Controllers\V1\Commerce\EcardTemplateController::class, 'updateEcardTemplate']);
+    Route::post('v1/commerce/ecard/template/{_id}/delete',   [\App\Http\Controllers\V1\Commerce\EcardTemplateController::class, 'deleteEcardTemplate']);
+
+    ## Ecard Category
+    Route::get('v1/commerce/ecard/category/list',            [\App\Http\Controllers\V1\Commerce\EcardCategoryController::class, 'getEcardCategoryList']);
+    Route::get('v1/commerce/ecard/category/{_id}/detail',    [\App\Http\Controllers\V1\Commerce\EcardCategoryController::class, 'getEcardCategoryDetail']);
+    Route::post('v1/commerce/ecard/category/create',         [\App\Http\Controllers\V1\Commerce\EcardCategoryController::class, 'createEcardCategory']);
+    Route::post('v1/commerce/ecard/category/{_id}/update',   [\App\Http\Controllers\V1\Commerce\EcardCategoryController::class, 'updateEcardCategory']);
+    Route::post('v1/commerce/ecard/category/{_id}/delete',   [\App\Http\Controllers\V1\Commerce\EcardCategoryController::class, 'deleteEcardCategory']);
+
+    ## Location (read-only)
+    Route::get('v1/commerce/location/provinces',          [\App\Http\Controllers\V1\Commerce\LocationController::class, 'getProvinces']);
+    Route::get('v1/commerce/location/districts',          [\App\Http\Controllers\V1\Commerce\LocationController::class, 'getDistricts']);
+    Route::get('v1/commerce/location/wards',              [\App\Http\Controllers\V1\Commerce\LocationController::class, 'getWards']);
+
+    ## PostAuthor
+    Route::get('v1/commerce/post-author/list',                 [\App\Http\Controllers\V1\Commerce\PostAuthorController::class, 'getPostAuthorList']);
+    Route::get('v1/commerce/post-author/status/count',         [\App\Http\Controllers\V1\Commerce\PostAuthorController::class, 'getPostAuthorStatusCount']);
+    Route::get('v1/commerce/post-author/filter',               [\App\Http\Controllers\V1\Commerce\PostAuthorController::class, 'getPostAuthorFilter']);
+    Route::get('v1/commerce/post-author/{_id}/detail',         [\App\Http\Controllers\V1\Commerce\PostAuthorController::class, 'getPostAuthorDetail']);
+    Route::post('v1/commerce/post-author/create',              [\App\Http\Controllers\V1\Commerce\PostAuthorController::class, 'createPostAuthor']);
+    Route::post('v1/commerce/post-author/{_id}/update',        [\App\Http\Controllers\V1\Commerce\PostAuthorController::class, 'updatePostAuthor']);
+    Route::post('v1/commerce/post-author/{_id}/change-status', [\App\Http\Controllers\V1\Commerce\PostAuthorController::class, 'changePostAuthorStatus']);
+    Route::post('v1/commerce/post-author/{_id}/delete',        [\App\Http\Controllers\V1\Commerce\PostAuthorController::class, 'deletePostAuthor']);
+
+    ## Admin user create (extends existing UserController list/update/block/unblock/delete)
+    Route::post('v1/commerce/admin-user/create',          [\App\Http\Controllers\V1\User\UserController::class, 'createAdminUser']);
+
+    ## Role filter (extends existing RoleController list/matrix/create/update/delete)
+    Route::get('v1/role/filter',                          [\App\Http\Controllers\V1\Role\RoleController::class, 'getRoleFilter']);
+
+    ## Inventory transfer + import (extend existing InventoryController list/adjust)
+    Route::post('v1/commerce/inventory/transfer',         [\App\Http\Controllers\V1\Commerce\InventoryController::class, 'transferInventory']);
+    Route::post('v1/commerce/inventory/import',           [\App\Http\Controllers\V1\Commerce\InventoryController::class, 'importInventory']);
+
+    ## =========================================================================
+    ## Email-marketing (8 sub-modules, scaffolded 2026-12-06)
+    ## =========================================================================
+
+    ## Email-marketing — Template
+    Route::get('v1/commerce/email-marketing/template/list',            [\App\Http\Controllers\V1\Commerce\EmailMarketingTemplateController::class, 'getEmailMarketingTemplateList']);
+    Route::get('v1/commerce/email-marketing/template/filter',          [\App\Http\Controllers\V1\Commerce\EmailMarketingTemplateController::class, 'getEmailMarketingTemplateFilter']);
+    Route::get('v1/commerce/email-marketing/template/{_id}/detail',    [\App\Http\Controllers\V1\Commerce\EmailMarketingTemplateController::class, 'getEmailMarketingTemplateDetail']);
+    Route::post('v1/commerce/email-marketing/template/create',         [\App\Http\Controllers\V1\Commerce\EmailMarketingTemplateController::class, 'createEmailMarketingTemplate']);
+    Route::post('v1/commerce/email-marketing/template/{_id}/update',   [\App\Http\Controllers\V1\Commerce\EmailMarketingTemplateController::class, 'updateEmailMarketingTemplate']);
+    Route::post('v1/commerce/email-marketing/template/{_id}/delete',   [\App\Http\Controllers\V1\Commerce\EmailMarketingTemplateController::class, 'deleteEmailMarketingTemplate']);
+
+    ## Email-marketing — Campaign
+    Route::get('v1/commerce/email-marketing/campaign/list',             [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'getEmailMarketingCampaignList']);
+    Route::get('v1/commerce/email-marketing/campaign/status/count',     [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'getEmailMarketingCampaignStatusCount']);
+    Route::get('v1/commerce/email-marketing/campaign/filter',           [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'getEmailMarketingCampaignFilter']);
+    Route::get('v1/commerce/email-marketing/campaign/kpi',              [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'getEmailMarketingCampaignKpi']);
+    Route::get('v1/commerce/email-marketing/campaign/{_id}/detail',     [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'getEmailMarketingCampaignDetail']);
+    Route::get('v1/commerce/email-marketing/campaign/{_id}/report',     [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'getEmailMarketingCampaignReport']);
+    Route::get('v1/commerce/email-marketing/campaign/{_id}/sends',      [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'getEmailMarketingCampaignSends']);
+    Route::post('v1/commerce/email-marketing/campaign/create',          [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'createEmailMarketingCampaign']);
+    Route::post('v1/commerce/email-marketing/campaign/preview',         [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'previewEmailMarketingCampaign']);
+    Route::post('v1/commerce/email-marketing/campaign/{_id}/update',    [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'updateEmailMarketingCampaign']);
+    Route::post('v1/commerce/email-marketing/campaign/{_id}/validate',  [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'validateEmailMarketingCampaign']);
+    Route::post('v1/commerce/email-marketing/campaign/{_id}/test-send', [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'testSendEmailMarketingCampaign']);
+    Route::post('v1/commerce/email-marketing/campaign/{_id}/send-now',  [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'sendEmailMarketingCampaign']);
+    Route::post('v1/commerce/email-marketing/campaign/{_id}/schedule',  [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'scheduleEmailMarketingCampaign']);
+    Route::post('v1/commerce/email-marketing/campaign/{_id}/unschedule',[\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'unscheduleEmailMarketingCampaign']);
+    Route::post('v1/commerce/email-marketing/campaign/{_id}/pause',     [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'pauseEmailMarketingCampaign']);
+    Route::post('v1/commerce/email-marketing/campaign/{_id}/resume',    [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'resumeEmailMarketingCampaign']);
+    Route::post('v1/commerce/email-marketing/campaign/{_id}/stop',      [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'stopEmailMarketingCampaign']);
+    Route::post('v1/commerce/email-marketing/campaign/{_id}/retry',     [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'retryEmailMarketingCampaign']);
+    Route::post('v1/commerce/email-marketing/campaign/{_id}/to-draft',  [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'toDraftEmailMarketingCampaign']);
+    Route::post('v1/commerce/email-marketing/campaign/{_id}/duplicate', [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'duplicateEmailMarketingCampaign']);
+    Route::post('v1/commerce/email-marketing/campaign/{_id}/delete',    [\App\Http\Controllers\V1\Commerce\EmailMarketingCampaignController::class, 'deleteEmailMarketingCampaign']);
+
+    ## Email-marketing — Audience
+    Route::get('v1/commerce/email-marketing/audience/list',             [\App\Http\Controllers\V1\Commerce\EmailMarketingAudienceController::class, 'getEmailMarketingAudienceList']);
+    Route::get('v1/commerce/email-marketing/audience/{_id}/detail',     [\App\Http\Controllers\V1\Commerce\EmailMarketingAudienceController::class, 'getEmailMarketingAudienceDetail']);
+    Route::post('v1/commerce/email-marketing/audience/preview',         [\App\Http\Controllers\V1\Commerce\EmailMarketingAudienceController::class, 'previewEmailMarketingAudience']);
+    Route::post('v1/commerce/email-marketing/audience/create',          [\App\Http\Controllers\V1\Commerce\EmailMarketingAudienceController::class, 'createEmailMarketingAudience']);
+    Route::post('v1/commerce/email-marketing/audience/{_id}/update',    [\App\Http\Controllers\V1\Commerce\EmailMarketingAudienceController::class, 'updateEmailMarketingAudience']);
+    Route::post('v1/commerce/email-marketing/audience/{_id}/delete',    [\App\Http\Controllers\V1\Commerce\EmailMarketingAudienceController::class, 'deleteEmailMarketingAudience']);
+
+    ## Email-marketing — Unsubscribe
+    Route::get('v1/commerce/email-marketing/unsubscribe/list',          [\App\Http\Controllers\V1\Commerce\EmailMarketingUnsubscribeController::class, 'getEmailMarketingUnsubscribeList']);
+    Route::get('v1/commerce/email-marketing/unsubscribe/filter',        [\App\Http\Controllers\V1\Commerce\EmailMarketingUnsubscribeController::class, 'getEmailMarketingUnsubscribeFilter']);
+    Route::get('v1/commerce/email-marketing/unsubscribe/summary',       [\App\Http\Controllers\V1\Commerce\EmailMarketingUnsubscribeController::class, 'getEmailMarketingUnsubscribeSummary']);
+    Route::post('v1/commerce/email-marketing/unsubscribe/create',       [\App\Http\Controllers\V1\Commerce\EmailMarketingUnsubscribeController::class, 'createEmailMarketingUnsubscribe']);
+    Route::post('v1/commerce/email-marketing/unsubscribe/restore',      [\App\Http\Controllers\V1\Commerce\EmailMarketingUnsubscribeController::class, 'restoreEmailMarketingUnsubscribe']);
+
+    ## Email-marketing — Stats
+    Route::get('v1/commerce/email-marketing/stats/overview',            [\App\Http\Controllers\V1\Commerce\EmailMarketingStatsController::class, 'getOverview']);
+    Route::get('v1/commerce/email-marketing/stats/campaign/{_id}',      [\App\Http\Controllers\V1\Commerce\EmailMarketingStatsController::class, 'getCampaignStats']);
+
+    ## Email-marketing — Setting (footer)
+    Route::get('v1/commerce/email-marketing/setting/footer/detail',     [\App\Http\Controllers\V1\Commerce\EmailMarketingSettingController::class, 'getFooterDetail']);
+    Route::post('v1/commerce/email-marketing/setting/footer/update',    [\App\Http\Controllers\V1\Commerce\EmailMarketingSettingController::class, 'updateFooter']);
+
+    ## Email-marketing — Asset
+    Route::get('v1/commerce/email-marketing/asset/list',                [\App\Http\Controllers\V1\Commerce\EmailMarketingAssetController::class, 'listAssets']);
+    Route::post('v1/commerce/email-marketing/asset/upload',             [\App\Http\Controllers\V1\Commerce\EmailMarketingAssetController::class, 'uploadAsset']);
+    Route::post('v1/commerce/email-marketing/asset/{_id}/delete',       [\App\Http\Controllers\V1\Commerce\EmailMarketingAssetController::class, 'deleteAsset']);
+
+    ## Email-marketing — Import
+    Route::post('v1/commerce/email-marketing/import/create',            [\App\Http\Controllers\V1\Commerce\EmailMarketingImportController::class, 'createEmailMarketingImport']);
+    Route::post('v1/commerce/email-marketing/import/{_id}/update',      [\App\Http\Controllers\V1\Commerce\EmailMarketingImportController::class, 'updateEmailMarketingImport']);
+    Route::get('v1/commerce/email-marketing/import/{_id}/rejected-csv', [\App\Http\Controllers\V1\Commerce\EmailMarketingImportController::class, 'getRejectedCsv']);
+    Route::get('v1/commerce/email-marketing/import/template-xlsx',      [\App\Http\Controllers\V1\Commerce\EmailMarketingImportController::class, 'getTemplateXlsx']);
+    Route::get('v1/commerce/email-marketing/import/template-csv',       [\App\Http\Controllers\V1\Commerce\EmailMarketingImportController::class, 'getTemplateCsv']);
 });

@@ -35,7 +35,18 @@ Route::prefix('landing/v1')->middleware(['throttle:landing'])->group(function ()
     ## Form submit (POST public — no auth)
     Route::post('/order/create', [\App\Http\Controllers\Landing\OrderController::class, 'createOrderFromLanding']);
     Route::get('/order/{orderNo}', [\App\Http\Controllers\Landing\OrderController::class, 'lookupOrderFromLanding']);
+    Route::get('/order/{orderNo}/lookup', [\App\Http\Controllers\Landing\OrderController::class, 'lookupOrderFromLanding']);
     Route::post('/voucher/validate', [\App\Http\Controllers\Landing\OrderController::class, 'validateVoucherFromLanding']);
     Route::post('/contact/submit', [\App\Http\Controllers\Landing\MiscController::class, 'submitContactFromLanding']);
     Route::post('/newsletter/subscribe', [\App\Http\Controllers\Landing\MiscController::class, 'subscribeNewsletterFromLanding']);
+
+    ## Landing extras (2026-12-06) — wrap admin repos for public storefront pages
+    Route::get('/ecard/template/list',     [\App\Http\Controllers\Landing\ExtrasController::class, 'getEcardTemplateListForLanding']);
+    Route::get('/ecard/category/list',     [\App\Http\Controllers\Landing\ExtrasController::class, 'getEcardCategoryListForLanding']);
+    Route::get('/membership-tier/list',    [\App\Http\Controllers\Landing\ExtrasController::class, 'getMembershipTierListForLanding']);
+    Route::get('/gold-price/history',      [\App\Http\Controllers\Landing\ExtrasController::class, 'getGoldPriceHistoryForLanding']);
+    Route::get('/gold-price/types',        [\App\Http\Controllers\Landing\ExtrasController::class, 'getGoldTypesForLanding']);
+    Route::get('/gold-price/regions',      [\App\Http\Controllers\Landing\ExtrasController::class, 'getGoldPriceRegionsForLanding']);
+    Route::get('/collection/by-slug/{slug}', [\App\Http\Controllers\Landing\ExtrasController::class, 'getCollectionBySlugForLanding']);
+    Route::get('/collection/list',         [\App\Http\Controllers\Landing\ExtrasController::class, 'getCollectionListForLanding']);
 });

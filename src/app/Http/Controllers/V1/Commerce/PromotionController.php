@@ -4,6 +4,8 @@ namespace App\Http\Controllers\V1\Commerce;
 
 use App\Helpers\MongoDBHelper;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\V1\Commerce\Promotion\CreatePromotionRequest;
+use App\Http\Requests\V1\Commerce\Promotion\UpdatePromotionRequest;
 use App\Models\Promotion;
 use App\Repositories\PromotionRepositoryInterface;
 use App\Services\V1\Commerce\PromotionService;
@@ -38,25 +40,9 @@ class PromotionController extends Controller
         return $this->responseSuccess(['promotion' => PromotionRepositoryTransformer::convertDetail($p)]);
     }
 
-    public function createPromotion(Request $request)
+    public function createPromotion(CreatePromotionRequest $request)
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:200',
-            'code' => 'nullable|string|max:50',
-            'description_html' => 'nullable|string',
-            'terms_url' => 'nullable|string|max:500',
-            'type' => 'nullable|string|in:product_discount,gift_with_purchase,tiered_quantity,order_threshold_gift,payment_method,coupon',
-            'scope' => 'nullable|array',
-            'conditions' => 'nullable|array',
-            'actions' => 'nullable|array',
-            'badge' => 'nullable|array',
-            'priority' => 'nullable|integer',
-            'stackable' => 'nullable|boolean',
-            'usage_limit' => 'nullable|integer',
-            'start_at' => 'nullable|integer',
-            'end_at' => 'nullable|integer',
-            'status' => 'nullable|string|in:draft,scheduled,running,paused,ended',
-        ]);
+        $data = $request->validated();
         $result = $this->service->createPromotion($data);
         if (!$result->isSuccess()) {
             return $this->responseFail(message: $result->getMessage());
@@ -64,13 +50,13 @@ class PromotionController extends Controller
         return $this->responseSuccess(data: $result->getData(), message: $result->getMessage());
     }
 
-    public function updatePromotion(string $_id, Request $request)
+    public function updatePromotion(string $_id, UpdatePromotionRequest $request)
     {
         $p = $this->getById($_id);
         if (!$p) {
             return $this->responseFail(message: 'KM không tồn tại', statusCode: 404);
         }
-        $result = $this->service->updatePromotion($p, $request->all());
+        $result = $this->service->updatePromotion($p, $request->validated());
         if (!$result->isSuccessCode()) {
             return $this->responseFail(message: $result->getMessage());
         }

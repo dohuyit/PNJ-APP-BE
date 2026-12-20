@@ -4,6 +4,8 @@ namespace App\Http\Controllers\V1\Commerce;
 
 use App\Helpers\MongoDBHelper;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\V1\Commerce\Faq\CreateFaqRequest;
+use App\Http\Requests\V1\Commerce\Faq\UpdateFaqRequest;
 use App\Models\Faq;
 use App\Repositories\FaqRepositoryInterface;
 use App\Services\V1\Commerce\FaqService;
@@ -42,16 +44,9 @@ class FaqController extends Controller
         return $this->responseSuccess(['faq' => FaqRepositoryTransformer::convertDetail($f)]);
     }
 
-    public function createFaq(Request $request)
+    public function createFaq(CreateFaqRequest $request)
     {
-        $data = $request->validate([
-            'question' => 'required|string|max:500',
-            'answer_html' => 'required|string',
-            'group' => 'nullable|string|max:50',
-            'category_ids' => 'nullable|array',
-            'sort' => 'nullable|integer',
-            'status' => 'nullable|string',
-        ]);
+        $data = $request->validated();
         $result = $this->faqService->createFaq($data);
         if (!$result->isSuccess()) {
             return $this->responseFail(message: $result->getMessage());
@@ -59,20 +54,13 @@ class FaqController extends Controller
         return $this->responseSuccess(data: $result->getData(), message: $result->getMessage());
     }
 
-    public function updateFaq(string $_id, Request $request)
+    public function updateFaq(string $_id, UpdateFaqRequest $request)
     {
         $f = $this->getFaqById($_id);
         if (!$f) {
             return $this->responseFail(message: 'FAQ không tồn tại', statusCode: 404);
         }
-        $data = $request->validate([
-            'question' => 'nullable|string|max:500',
-            'answer_html' => 'nullable|string',
-            'group' => 'nullable|string|max:50',
-            'category_ids' => 'nullable|array',
-            'sort' => 'nullable|integer',
-            'status' => 'nullable|string',
-        ]);
+        $data = $request->validated();
         $result = $this->faqService->updateFaq($f, $data);
         if (!$result->isSuccessCode()) {
             return $this->responseFail(message: $result->getMessage());

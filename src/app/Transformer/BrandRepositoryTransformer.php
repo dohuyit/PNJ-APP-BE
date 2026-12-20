@@ -7,11 +7,26 @@ use Illuminate\Support\Collection;
 
 class BrandRepositoryTransformer
 {
+    public static function getFilter(Collection $items): array
+    {
+        $result = [];
+        foreach ($items as $it) {
+            $result[] = [
+                'id' => BaseTransformer::convertIdToString($it['_id'] ?? null),
+                'name' => $it['name'] ?? null,
+                'slug' => $it['slug'] ?? null,
+                'group' => $it['group'] ?? null,
+            ];
+        }
+        return $result;
+    }
+
     public static function getBrandList(Collection $items): array
     {
         $result = [];
         foreach ($items as $item) {
             $logo = $item['logo'] ?? null;
+            $cover = $item['cover'] ?? null;
             $result[] = [
                 'id' => BaseTransformer::convertIdToString($item['_id'] ?? null),
                 'name' => $item['name'] ?? null,
@@ -25,10 +40,8 @@ class BrandRepositoryTransformer
                 'sort' => (int) ($item['sort'] ?? 0),
                 'status' => $item['status'] ?? null,
                 'status_label' => Brand::getAllStatus()[$item['status'] ?? ''] ?? null,
-                'logo' => $logo ? [
-                    'id' => BaseTransformer::convertIdToString($logo['_id'] ?? null),
-                    'url' => $logo['url'] ?? null,
-                ] : null,
+                'logo' => FileRepositoryTransformer::convertRaw($logo),
+                'cover' => FileRepositoryTransformer::convertRaw($cover),
                 'product_count' => (int) ($item['product_count'] ?? 0),
                 'created_at' => $item['created_at'] ?? null,
                 'updated_at' => $item['updated_at'] ?? null,

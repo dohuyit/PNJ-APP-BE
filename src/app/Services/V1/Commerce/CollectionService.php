@@ -34,6 +34,15 @@ class CollectionService
         return $result;
     }
 
+    public function getCollectionFilter(array $params): ListAggregate
+    {
+        $items = $this->collectionRepository->getCollectionFilter($params);
+        $data = CollectionRepositoryTransformer::getFilter($items);
+        $result = new ListAggregate($data);
+        $result->setMeta(page: 1, perPage: count($data), total: count($data));
+        return $result;
+    }
+
     public function createCollection(array $data): DataAggregate
     {
         $result = new DataAggregate();

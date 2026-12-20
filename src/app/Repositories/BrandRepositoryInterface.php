@@ -13,5 +13,6 @@ interface BrandRepositoryInterface
     public function deleteByConditions(array $conditions): int;
     public function countByConditions(array $conditions): int;
     public function getBrandList(int $page, int $limit, array $filter = []): Collection;
+    public function getBrandFilter(array $filter = []): Collection;
     public function getBrandTotal(array $filter = []): int;
 }

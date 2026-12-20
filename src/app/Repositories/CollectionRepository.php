@@ -30,6 +30,29 @@ class CollectionRepository extends BaseRepository implements CollectionRepositor
         return ProductCollection::where($conditions)->delete();
     }
 
+    /** Slim list cho select UI. */
+    public function getCollectionFilter(array $filter = []): Collection
+    {
+        $match = [];
+        if (!empty($filter['query'])) {
+            $regex = MongoDBHelper::safeRegex($filter['query']);
+            $match['$or'] = [['name' => $regex], ['slug' => $regex]];
+        }
+        if (!empty($filter['status'])) {
+            $match['status'] = (string) $filter['status'];
+        }
+        if (!empty($filter['brand_id']) && MongoDBHelper::isObjectIdValid($filter['brand_id'])) {
+            $match['brand_id'] = BaseTransformer::normalizeId($filter['brand_id']);
+        }
+        $pipeline = [
+            ['$match' => (object) $match],
+            ['$project' => ['_id' => 1, 'name' => 1, 'slug' => 1, 'brand_id' => 1]],
+            ['$sort' => ['sort' => 1, 'name' => 1]],
+            ['$limit' => 50],
+        ];
+        return collect(DB::table('collections')->raw(fn($c) => $c->aggregate($pipeline)));
+    }
+
     /** Pipeline: filter + lookup brand/cover + count products. */
     public function getCollectionList(int $page, int $limit, array $filter = []): Collection
     {

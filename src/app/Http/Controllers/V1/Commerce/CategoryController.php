@@ -4,6 +4,8 @@ namespace App\Http\Controllers\V1\Commerce;
 
 use App\Helpers\MongoDBHelper;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\V1\Commerce\Category\CreateCategoryRequest;
+use App\Http\Requests\V1\Commerce\Category\UpdateCategoryRequest;
 use App\Models\Category;
 use App\Repositories\CategoryRepositoryInterface;
 use App\Services\V1\Commerce\CategoryService;
@@ -45,28 +47,9 @@ class CategoryController extends Controller
         return $this->responseSuccess(['category' => CategoryRepositoryTransformer::convertDetail($c)]);
     }
 
-    public function createCategory(Request $request)
+    public function createCategory(CreateCategoryRequest $request)
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200',
-            'parent_id' => 'nullable|string',
-            'type' => 'nullable|string|in:jewelry,watch,diamond,gift,egift,collectible',
-            'audiences' => 'nullable|array',
-            'icon_file_id' => 'nullable|string',
-            'thumbnail_file_id' => 'nullable|string',
-            'banner_file_ids' => 'nullable|array',
-            'description' => 'nullable|string',
-            'content_html' => 'nullable|string',
-            'attribute_set_id' => 'nullable|string',
-            'filter_codes' => 'nullable|array',
-            'default_sort' => 'nullable|string',
-            'size_guide_id' => 'nullable|string',
-            'sort' => 'nullable|integer',
-            'status' => 'nullable|string|in:draft,active,inactive',
-            'is_featured' => 'nullable|boolean',
-            'seo' => 'nullable|array',
-        ]);
+        $data = $request->validated();
         $result = $this->categoryService->createCategory($data);
         if (!$result->isSuccess()) {
             return $this->responseFail(message: $result->getMessage());
@@ -74,13 +57,13 @@ class CategoryController extends Controller
         return $this->responseSuccess(data: $result->getData(), message: $result->getMessage());
     }
 
-    public function updateCategory(string $_id, Request $request)
+    public function updateCategory(string $_id, UpdateCategoryRequest $request)
     {
         $c = $this->getById($_id);
         if (!$c) {
             return $this->responseFail(message: 'Danh mục không tồn tại', statusCode: 404);
         }
-        $data = $request->all();
+        $data = $request->validated();
         $result = $this->categoryService->updateCategory($c, $data);
         if (!$result->isSuccessCode()) {
             return $this->responseFail(message: $result->getMessage());

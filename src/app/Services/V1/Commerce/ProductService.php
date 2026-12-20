@@ -19,6 +19,20 @@ use MongoDB\BSON\ObjectId;
 
 class ProductService
 {
+    /** Dedup ObjectId list — ảnh chính không được trùng ảnh phụ trong media_file_ids. */
+    private static function uniqueObjectIds(array $ids): array
+    {
+        $seen = [];
+        $out = [];
+        foreach ($ids as $id) {
+            $key = (string) $id;
+            if ($key === '' || isset($seen[$key])) continue;
+            $seen[$key] = true;
+            $out[] = $id;
+        }
+        return $out;
+    }
+
     protected ProductRepositoryInterface $productRepository;
     protected BrandRepositoryInterface $brandRepository;
     protected CategoryRepositoryInterface $categoryRepository;
@@ -150,7 +164,7 @@ class ProductService
             'pricing' => (array) ($data['pricing'] ?? []),
             'price_note' => $data['price_note'] ?? null,
             'card_note' => $data['card_note'] ?? null,
-            'media_file_ids' => BaseTransformer::normalizeListId((array) ($data['media_file_ids'] ?? [])),
+            'media_file_ids' => self::uniqueObjectIds(BaseTransformer::normalizeListId((array) ($data['media_file_ids'] ?? []))),
             'short_description' => $data['short_description'] ?? null,
             'description_html' => $data['description_html'] ?? null,
             'after_sales_policy_id' => BaseTransformer::normalizeId($data['after_sales_policy_id'] ?? null),
@@ -223,7 +237,8 @@ class ProductService
 
         foreach (['category_ids', 'collection_ids', 'media_file_ids', 'faq_ids', 'related_product_ids', 'set_product_ids'] as $col) {
             if (array_key_exists($col, $data)) {
-                $updateData[$col] = BaseTransformer::normalizeListId((array) $data[$col]);
+                $ids = BaseTransformer::normalizeListId((array) $data[$col]);
+                $updateData[$col] = $col === 'media_file_ids' ? self::uniqueObjectIds($ids) : $ids;
             }
         }
         foreach (['attribute_set_id', 'after_sales_policy_id', 'size_guide_id'] as $col) {
@@ -260,6 +275,15 @@ class ProductService
             if (!empty($prices)) {
                 $updateData['price_min'] = min($prices);
                 $updateData['price_max'] = max($prices);
+            }
+        }
+        // Chấp nhận price_min/price_max trực tiếp khi SP không quản lý theo variants (import / enrich).
+        if (!array_key_exists('variants', $data)) {
+            if (isset($data['price_min']) && is_numeric($data['price_min'])) {
+                $updateData['price_min'] = (int) $data['price_min'];
+            }
+            if (isset($data['price_max']) && is_numeric($data['price_max'])) {
+                $updateData['price_max'] = (int) $data['price_max'];
             }
         }
         if (array_key_exists('seo', $data)) {

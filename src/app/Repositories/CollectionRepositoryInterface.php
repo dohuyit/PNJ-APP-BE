@@ -12,5 +12,6 @@ interface CollectionRepositoryInterface
     public function updateByConditions(array $conditions, array $dataUpdate): int;
     public function deleteByConditions(array $conditions): int;
     public function getCollectionList(int $page, int $limit, array $filter = []): Collection;
+    public function getCollectionFilter(array $filter = []): Collection;
     public function getCollectionTotal(array $filter = []): int;
 }

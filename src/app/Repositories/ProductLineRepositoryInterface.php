@@ -12,4 +12,5 @@ interface ProductLineRepositoryInterface
     public function updateByConditions(array $conditions, array $dataUpdate): int;
     public function deleteByConditions(array $conditions): int;
     public function getProductLineList(array $filter = []): Collection;
+    public function getProductLineFilter(array $filter = []): Collection;
 }

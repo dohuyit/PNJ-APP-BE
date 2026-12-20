@@ -32,6 +32,22 @@ class RoleController extends Controller
         return $this->responseSuccess($result->getResult());
     }
 
+    public function getRoleFilter(Request $request)
+    {
+        $params = $request->validate([
+            'query' => 'nullable|string|max:200',
+        ]);
+        $rows = $this->roleRepository->getRoleFilter($params);
+        $items = [];
+        foreach ($rows as $r) {
+            $items[] = [
+                'id' => BaseTransformer::convertIdToString($r['_id'] ?? null),
+                'name' => $r['name'] ?? null,
+            ];
+        }
+        return $this->responseSuccess(['items' => $items]);
+    }
+
     public function getPermissionMatrix()
     {
         $result = $this->roleService->getPermissionMatrix();

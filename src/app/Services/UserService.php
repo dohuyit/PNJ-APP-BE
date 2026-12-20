@@ -14,6 +14,7 @@ use App\Transformer\BaseTransformer;
 use App\Transformer\UserRepositoryTransformer;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class UserService
 {
@@ -108,6 +109,38 @@ class UserService
             $data[$status] = $counts[$status] ?? 0;
         }
         $result->setResultSuccess($data);
+        return $result;
+    }
+
+    public function createAdminUser(array $data): DataAggregate
+    {
+        $result = new DataAggregate();
+
+        if ($this->userRepository->getByConditions(['email' => $data['email'], 'deleted_at' => null])) {
+            $result->setResultError(message: 'Email đã tồn tại');
+            return $result;
+        }
+        // role_ids[] → single primary role_id (schema is single-role). Extra roles stored for forward-compat review.
+        $roleIds = BaseTransformer::normalizeListId((array) ($data['role_ids'] ?? []));
+        $primaryRoleId = $roleIds[0] ?? null;
+        $now = Carbon::now()->getTimestamp();
+        $u = $this->userRepository->create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => Hash::make($data['password']),
+            'phone' => $data['phone'] ?? null,
+            'status' => User::STATUS_ACTIVE,
+            'role_id' => $primaryRoleId,
+            'role_ids' => $roleIds,
+            'accessible_store_ids' => BaseTransformer::normalizeListId((array) ($data['accessible_store_ids'] ?? [])),
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+        if (!$u) {
+            $result->setResultError(message: 'Thêm mới người dùng thất bại');
+            return $result;
+        }
+        $result->setResultSuccess(['user' => ['id' => BaseTransformer::convertIdToString($u->getId())]], 'Thêm mới người dùng thành công!');
         return $result;
     }
 

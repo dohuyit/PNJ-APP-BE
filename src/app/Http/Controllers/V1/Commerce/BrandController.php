@@ -4,6 +4,8 @@ namespace App\Http\Controllers\V1\Commerce;
 
 use App\Helpers\MongoDBHelper;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\V1\Commerce\Brand\CreateBrandRequest;
+use App\Http\Requests\V1\Commerce\Brand\UpdateBrandRequest;
 use App\Models\Brand;
 use App\Repositories\BrandRepositoryInterface;
 use App\Services\V1\Commerce\BrandService;
@@ -29,6 +31,17 @@ class BrandController extends Controller
         return $this->responseSuccess($result->getResult());
     }
 
+    public function getBrandFilter(Request $request)
+    {
+        $params = $request->validate([
+            'query' => 'nullable|string|max:200',
+            'status' => 'nullable|string|max:50',
+            'group' => 'nullable|string|max:50',
+        ]);
+        $result = $this->brandService->getBrandFilter($params);
+        return $this->responseSuccess($result->getResult());
+    }
+
     public function getBrandDetail(string $_id)
     {
         $brand = $this->getBrandById($_id);
@@ -38,22 +51,9 @@ class BrandController extends Controller
         return $this->responseSuccess(['brand' => BrandRepositoryTransformer::convertDetail($brand)]);
     }
 
-    public function createBrand(Request $request)
+    public function createBrand(CreateBrandRequest $request)
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200',
-            'description' => 'nullable|string|max:2000',
-            'group' => 'nullable|string|max:50',
-            'origin' => 'nullable|string|max:50',
-            'is_new_badge' => 'nullable|boolean',
-            'is_featured' => 'nullable|boolean',
-            'sort' => 'nullable|integer',
-            'status' => 'nullable|string|in:draft,active,inactive',
-            'logo_file_id' => 'nullable|string',
-            'cover_file_id' => 'nullable|string',
-            'seo' => 'nullable|array',
-        ]);
+        $data = $request->validated();
         $result = $this->brandService->createBrand($data);
         if (!$result->isSuccess()) {
             return $this->responseFail(message: $result->getMessage());
@@ -61,26 +61,13 @@ class BrandController extends Controller
         return $this->responseSuccess(data: $result->getData(), message: $result->getMessage());
     }
 
-    public function updateBrand(string $_id, Request $request)
+    public function updateBrand(string $_id, UpdateBrandRequest $request)
     {
         $brand = $this->getBrandById($_id);
         if (!$brand) {
             return $this->responseFail(message: 'Thương hiệu không tồn tại', statusCode: 404);
         }
-        $data = $request->validate([
-            'name' => 'nullable|string|max:200',
-            'slug' => 'nullable|string|max:200',
-            'description' => 'nullable|string|max:2000',
-            'group' => 'nullable|string|max:50',
-            'origin' => 'nullable|string|max:50',
-            'is_new_badge' => 'nullable|boolean',
-            'is_featured' => 'nullable|boolean',
-            'sort' => 'nullable|integer',
-            'status' => 'nullable|string|in:draft,active,inactive',
-            'logo_file_id' => 'nullable|string',
-            'cover_file_id' => 'nullable|string',
-            'seo' => 'nullable|array',
-        ]);
+        $data = $request->validated();
         $result = $this->brandService->updateBrand($brand, $data);
         if (!$result->isSuccessCode()) {
             return $this->responseFail(message: $result->getMessage());

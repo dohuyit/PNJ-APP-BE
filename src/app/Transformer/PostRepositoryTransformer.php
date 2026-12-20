@@ -25,7 +25,7 @@ class PostRepositoryTransformer
             'title' => $item['title'] ?? null,
             'slug' => $item['slug'] ?? null,
             'excerpt' => $item['excerpt'] ?? null,
-            'thumbnail' => $thumb ? ['id' => BaseTransformer::convertIdToString($thumb['_id'] ?? null), 'url' => $thumb['url'] ?? null] : null,
+            'thumbnail' => FileRepositoryTransformer::convertRaw($thumb),
             'category' => $cat ? [
                 'id' => BaseTransformer::convertIdToString($cat['_id'] ?? null),
                 'name' => $cat['name'] ?? null,

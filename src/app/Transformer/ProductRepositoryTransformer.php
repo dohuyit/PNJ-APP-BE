@@ -43,7 +43,7 @@ class ProductRepositoryTransformer
             ] : null,
             'category' => $item['category'] ?? null,
             'product_line' => $item['product_line'] ?? null,
-            'primary_image' => $media ? ['id' => BaseTransformer::convertIdToString($media['_id'] ?? null), 'url' => $media['url'] ?? null] : null,
+            'primary_image' => FileRepositoryTransformer::convertRaw($media),
             'flags' => $item['flags'] ?? [],
             'promo_badges' => $item['promo_badges'] ?? [],
             'rating' => $item['rating'] ?? ['avg' => 0, 'count' => 0],
@@ -59,11 +59,11 @@ class ProductRepositoryTransformer
         $card = self::toCard($raw);
         $media = [];
         foreach ((array) ($raw['media'] ?? []) as $f) {
-            $media[] = [
-                'id' => BaseTransformer::convertIdToString($f['_id'] ?? null),
-                'url' => $f['url'] ?? null,
-                'kind' => $f['kind'] ?? 'image',
-            ];
+            $file = FileRepositoryTransformer::convertRaw((array) $f);
+            if ($file) {
+                $file['kind'] = $f['kind'] ?? 'image';
+                $media[] = $file;
+            }
         }
         $sizeGuide = $raw['size_guide'] ?? null;
         $policy = $raw['after_sales_policy'] ?? null;

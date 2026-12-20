@@ -14,12 +14,12 @@ class LandingCatalogTransformer
     {
         $result = [];
         foreach ($items as $b) {
-            $logo = $b['logo'] ?? null;
+            $logo = FileRepositoryTransformer::convertRaw($b['logo'] ?? null);
             $result[] = [
                 'id' => BaseTransformer::convertIdToString($b['_id'] ?? null),
                 'name' => $b['name'] ?? null,
                 'slug' => $b['slug'] ?? null,
-                'logo_url' => $logo['url'] ?? null,
+                'logo_url' => $logo['src'] ?? null,
             ];
         }
         return $result;

@@ -29,6 +29,26 @@ class ProductLineRepository extends BaseRepository implements ProductLineReposit
         return ProductLine::where($conditions)->delete();
     }
 
+    /** Slim list cho select UI. */
+    public function getProductLineFilter(array $filter = []): Collection
+    {
+        $match = [];
+        if (!empty($filter['query'])) {
+            $regex = MongoDBHelper::safeRegex($filter['query']);
+            $match['$or'] = [['name' => $regex], ['slug' => $regex]];
+        }
+        if (!empty($filter['status'])) {
+            $match['status'] = (string) $filter['status'];
+        }
+        $pipeline = [
+            ['$match' => (object) $match],
+            ['$project' => ['_id' => 1, 'name' => 1, 'slug' => 1]],
+            ['$sort' => ['sort' => 1, 'name' => 1]],
+            ['$limit' => 50],
+        ];
+        return collect(DB::table('product_lines')->raw(fn($c) => $c->aggregate($pipeline)));
+    }
+
     /** Pipeline: filter + lookup banner + count products theo product_line_id */
     public function getProductLineList(array $filter = []): Collection
     {

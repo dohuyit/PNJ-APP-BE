@@ -36,6 +36,15 @@ class BrandService
         return $result;
     }
 
+    public function getBrandFilter(array $params): ListAggregate
+    {
+        $items = $this->brandRepository->getBrandFilter($params);
+        $data = BrandRepositoryTransformer::getFilter($items);
+        $result = new ListAggregate($data);
+        $result->setMeta(page: 1, perPage: count($data), total: count($data));
+        return $result;
+    }
+
     public function createBrand(array $data): DataAggregate
     {
         $result = new DataAggregate();

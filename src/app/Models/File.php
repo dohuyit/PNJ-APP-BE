@@ -43,18 +43,19 @@ class File extends Model
     public const string SERVICE_CODE_LANDING ='landing';
 
     ## source = module dùng file (ảnh dùng chung cho nhiều module)
-    public const SOURCE_USER = 'user'; // avatar hồ sơ cá nhân
-    public const SOURCE_ARTICLE = 'article'; // ảnh bìa, ảnh trong bài viết
-    public const SOURCE_AUTHOR = 'author'; // avatar tác giả
-    public const SOURCE_SITE_CONTENT = 'site_content'; // hero slide, testimonial, logo đối tác, giải thưởng, lãnh đạo, văn phòng
-    public const SOURCE_SERVICE = 'service';
-    public const SOURCE_KNOWLEDGE = 'knowledge'; // lộ trình, chủ đề, tài liệu
-    public const SOURCE_VIDEO = 'video'; // thumbnail
-    public const SOURCE_WORKSHOP = 'workshop'; // ảnh bìa sự kiện
-    public const SOURCE_CAMPAIGN = 'campaign';
-    public const SOURCE_PLATFORM_UPDATE = 'platform_update';
-    public const SOURCE_NEWSLETTER = 'newsletter';
+    public const SOURCE_USER = 'user'; // avatar admin/khách hàng
+    public const SOURCE_AUTHOR = 'author'; // avatar tác giả blog
+    public const SOURCE_SITE_CONTENT = 'site_content'; // hero slide, testimonial, logo đối tác CMS
+    public const SOURCE_VIDEO = 'video'; // thumbnail video
+    public const SOURCE_CAMPAIGN = 'campaign'; // ảnh campaign marketing
     public const SOURCE_SEO = 'seo'; // og image, logo schema
+    public const SOURCE_PRODUCT = 'product'; // ảnh sản phẩm commerce + gallery
+    public const SOURCE_BRAND = 'brand'; // logo + cover thương hiệu
+    public const SOURCE_COLLECTION = 'collection'; // ảnh cover bộ sưu tập
+    public const SOURCE_CATEGORY = 'category'; // ảnh thumbnail danh mục
+    public const SOURCE_BANNER = 'banner'; // ảnh banner home/landing
+    public const SOURCE_POST = 'post'; // ảnh bài viết blog
+    public const SOURCE_STORE = 'store'; // ảnh cửa hàng
 
     ## media_type = loại ảnh để lọc ở Thư viện media
     public const MEDIA_TYPE_COVER = 'cover';
@@ -74,17 +75,18 @@ class File extends Model
     {
         $vals = [
             self::SOURCE_USER => "user",
-            self::SOURCE_ARTICLE => "article",
             self::SOURCE_AUTHOR => "author",
             self::SOURCE_SITE_CONTENT => "site_content",
-            self::SOURCE_SERVICE => "service",
-            self::SOURCE_KNOWLEDGE => "knowledge",
             self::SOURCE_VIDEO => "video",
-            self::SOURCE_WORKSHOP => "workshop",
             self::SOURCE_CAMPAIGN => "campaign",
-            self::SOURCE_PLATFORM_UPDATE => "platform_update",
-            self::SOURCE_NEWSLETTER => "newsletter",
             self::SOURCE_SEO => "seo",
+            self::SOURCE_PRODUCT => "product",
+            self::SOURCE_BRAND => "brand",
+            self::SOURCE_COLLECTION => "collection",
+            self::SOURCE_CATEGORY => "category",
+            self::SOURCE_BANNER => "banner",
+            self::SOURCE_POST => "post",
+            self::SOURCE_STORE => "store",
         ];
         return $vals;
     }
@@ -95,18 +97,19 @@ class File extends Model
     public static function getAllSourceFolder(): array
     {
         $vals = [
-            self::SOURCE_USER => '/landing/users',
-            self::SOURCE_ARTICLE => '/landing/articles',
-            self::SOURCE_AUTHOR => '/landing/authors',
-            self::SOURCE_SITE_CONTENT => '/landing/site-contents',
-            self::SOURCE_SERVICE => '/landing/services',
-            self::SOURCE_KNOWLEDGE => '/landing/knowledge',
-            self::SOURCE_VIDEO => '/landing/videos',
-            self::SOURCE_WORKSHOP => '/landing/workshops',
-            self::SOURCE_CAMPAIGN => '/landing/campaigns',
-            self::SOURCE_PLATFORM_UPDATE => '/landing/platform-updates',
-            self::SOURCE_NEWSLETTER => '/landing/newsletters',
-            self::SOURCE_SEO => '/landing/seo',
+            self::SOURCE_USER => '/users',
+            self::SOURCE_AUTHOR => '/authors',
+            self::SOURCE_SITE_CONTENT => '/site-contents',
+            self::SOURCE_VIDEO => '/videos',
+            self::SOURCE_CAMPAIGN => '/campaigns',
+            self::SOURCE_SEO => '/seo',
+            self::SOURCE_PRODUCT => '/commerce/products',
+            self::SOURCE_BRAND => '/commerce/brands',
+            self::SOURCE_COLLECTION => '/commerce/collections',
+            self::SOURCE_CATEGORY => '/commerce/categories',
+            self::SOURCE_BANNER => '/commerce/banners',
+            self::SOURCE_POST => '/commerce/posts',
+            self::SOURCE_STORE => '/commerce/stores',
         ];
         return $vals;
     }

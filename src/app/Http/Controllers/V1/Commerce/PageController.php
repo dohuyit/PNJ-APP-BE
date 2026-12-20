@@ -4,6 +4,8 @@ namespace App\Http\Controllers\V1\Commerce;
 
 use App\Helpers\MongoDBHelper;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\V1\Commerce\Page\CreatePageRequest;
+use App\Http\Requests\V1\Commerce\Page\UpdatePageRequest;
 use App\Models\Page;
 use App\Repositories\PageRepositoryInterface;
 use App\Services\V1\Commerce\PageService;
@@ -44,18 +46,9 @@ class PageController extends Controller
         return $this->responseSuccess(['page' => PageRepositoryTransformer::convertDetail($p)]);
     }
 
-    public function createPage(Request $request)
+    public function createPage(CreatePageRequest $request)
     {
-        $data = $request->validate([
-            'title' => 'required|string|max:300',
-            'slug' => 'nullable|string|max:300',
-            'type' => 'nullable|string|in:about,guide,policy,service',
-            'content_html' => 'nullable|string',
-            'attachment_file_ids' => 'nullable|array',
-            'seo' => 'nullable|array',
-            'sort' => 'nullable|integer',
-            'status' => 'nullable|string',
-        ]);
+        $data = $request->validated();
         $result = $this->pageService->createPage($data);
         if (!$result->isSuccess()) {
             return $this->responseFail(message: $result->getMessage());
@@ -63,22 +56,13 @@ class PageController extends Controller
         return $this->responseSuccess(data: $result->getData(), message: $result->getMessage());
     }
 
-    public function updatePage(string $_id, Request $request)
+    public function updatePage(string $_id, UpdatePageRequest $request)
     {
         $p = $this->getPageById($_id);
         if (!$p) {
             return $this->responseFail(message: 'Trang không tồn tại', statusCode: 404);
         }
-        $data = $request->validate([
-            'title' => 'nullable|string|max:300',
-            'slug' => 'nullable|string|max:300',
-            'type' => 'nullable|string|in:about,guide,policy,service',
-            'content_html' => 'nullable|string',
-            'attachment_file_ids' => 'nullable|array',
-            'seo' => 'nullable|array',
-            'sort' => 'nullable|integer',
-            'status' => 'nullable|string',
-        ]);
+        $data = $request->validated();
         $result = $this->pageService->updatePage($p, $data);
         if (!$result->isSuccessCode()) {
             return $this->responseFail(message: $result->getMessage());

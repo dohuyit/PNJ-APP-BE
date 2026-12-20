@@ -4,6 +4,8 @@ namespace App\Http\Controllers\V1\Commerce;
 
 use App\Helpers\MongoDBHelper;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\V1\Commerce\PostCategory\CreatePostCategoryRequest;
+use App\Http\Requests\V1\Commerce\PostCategory\UpdatePostCategoryRequest;
 use App\Models\PostCategory;
 use App\Repositories\PostCategoryRepositoryInterface;
 use App\Services\V1\Commerce\PostCategoryService;
@@ -37,16 +39,9 @@ class PostCategoryController extends Controller
         return $this->responseSuccess(['post_category' => PostCategoryRepositoryTransformer::convertDetail($c)]);
     }
 
-    public function createPostCategory(Request $request)
+    public function createPostCategory(CreatePostCategoryRequest $request)
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200',
-            'parent_id' => 'nullable|string',
-            'description' => 'nullable|string',
-            'sort' => 'nullable|integer',
-            'seo' => 'nullable|array',
-        ]);
+        $data = $request->validated();
         $result = $this->postCategoryService->createPostCategory($data);
         if (!$result->isSuccess()) {
             return $this->responseFail(message: $result->getMessage());
@@ -54,19 +49,13 @@ class PostCategoryController extends Controller
         return $this->responseSuccess(data: $result->getData(), message: $result->getMessage());
     }
 
-    public function updatePostCategory(string $_id, Request $request)
+    public function updatePostCategory(string $_id, UpdatePostCategoryRequest $request)
     {
         $c = $this->getPostCategoryById($_id);
         if (!$c) {
             return $this->responseFail(message: 'Chuyên mục không tồn tại', statusCode: 404);
         }
-        $data = $request->validate([
-            'name' => 'nullable|string|max:200',
-            'slug' => 'nullable|string|max:200',
-            'parent_id' => 'nullable|string',
-            'description' => 'nullable|string',
-            'sort' => 'nullable|integer',
-        ]);
+        $data = $request->validated();
         $result = $this->postCategoryService->updatePostCategory($c, $data);
         if (!$result->isSuccessCode()) {
             return $this->responseFail(message: $result->getMessage());

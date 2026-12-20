@@ -59,6 +59,25 @@ class UserController extends Controller
         return $this->responseSuccess($result->getData());
     }
 
+    public function createAdminUser(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:200',
+            'email' => 'required|email|max:200',
+            'phone' => 'nullable|string|max:50',
+            'role_ids' => 'nullable|array',
+            'role_ids.*' => 'string',
+            'accessible_store_ids' => 'nullable|array',
+            'accessible_store_ids.*' => 'string',
+            'password' => 'required|string|min:8',
+        ]);
+        $result = $this->userService->createAdminUser($data);
+        if (!$result->isSuccess()) {
+            return $this->responseFail(message: $result->getMessage());
+        }
+        return $this->responseSuccess(data: $result->getData(), message: $result->getMessage());
+    }
+
     public function updateUser(string $_id, UpdateUserRequest $request)
     {
         $req = $request->only('name', 'phone', 'position', 'role_id');

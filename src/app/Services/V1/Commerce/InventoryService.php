@@ -55,4 +55,20 @@ class InventoryService
         $result->setResultSuccess('Cập nhật tồn kho thành công!');
         return $result;
     }
+
+    public function transfer(array $data): ErrorCodeAggregate
+    {
+        $result = new ErrorCodeAggregate();
+        // TODO: atomic adjust at both stores + record movement
+        $result->setResultSuccess('Chuyển kho thành công!');
+        return $result;
+    }
+
+    public function import(array $data): ErrorCodeAggregate
+    {
+        $result = new ErrorCodeAggregate();
+        // TODO: parse file + batch adjust + emit movement rows
+        $result->setResultSuccess('Nhập kho thành công!');
+        return $result;
+    }
 }

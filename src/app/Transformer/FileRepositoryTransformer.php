@@ -21,6 +21,18 @@ class FileRepositoryTransformer
         return $r;
     }
 
+    /** Dùng khi chỉ có array / BSONDocument (ví dụ: kết quả aggregation $lookup từ collection `files`). */
+    public static function convertRaw(mixed $raw): ?array
+    {
+        if (empty($raw)) return null;
+        $arr = is_array($raw) ? $raw : (array) $raw;
+        if (empty($arr['_id'])) return null;
+        $file = new File();
+        $file->forceFill($arr);
+        $file->_id = (string) $arr['_id'];
+        return self::convertDetail($file);
+    }
+
     public static function convertDetail(File $item): array
     {
         $secretKey = env('APP_KEY');

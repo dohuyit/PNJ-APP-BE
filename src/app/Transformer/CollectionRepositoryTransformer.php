@@ -7,6 +7,20 @@ use Illuminate\Support\Collection;
 
 class CollectionRepositoryTransformer
 {
+    public static function getFilter(Collection $items): array
+    {
+        $result = [];
+        foreach ($items as $it) {
+            $result[] = [
+                'id' => BaseTransformer::convertIdToString($it['_id'] ?? null),
+                'name' => $it['name'] ?? null,
+                'slug' => $it['slug'] ?? null,
+                'brand_id' => BaseTransformer::convertIdToString($it['brand_id'] ?? null),
+            ];
+        }
+        return $result;
+    }
+
     public static function getCollectionList(Collection $items): array
     {
         $result = [];
@@ -29,7 +43,7 @@ class CollectionRepositoryTransformer
                     'name' => $brand['name'] ?? null,
                     'slug' => $brand['slug'] ?? null,
                 ] : null,
-                'cover' => $cover ? ['id' => BaseTransformer::convertIdToString($cover['_id'] ?? null), 'url' => $cover['url'] ?? null] : null,
+                'cover' => FileRepositoryTransformer::convertRaw($cover),
                 'product_count' => (int) ($item['product_count'] ?? 0),
                 'created_at' => $item['created_at'] ?? null,
                 'updated_at' => $item['updated_at'] ?? null,

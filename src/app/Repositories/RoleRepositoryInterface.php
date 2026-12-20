@@ -23,4 +23,6 @@ interface RoleRepositoryInterface
     public function getMultiByListId(array $ids, array $column = ['*']): Collection;
 
     public function getRoleList(array $filter = []): Collection;
+
+    public function getRoleFilter(array $filter = []): Collection;
 }

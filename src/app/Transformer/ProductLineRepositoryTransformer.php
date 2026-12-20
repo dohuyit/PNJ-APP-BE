@@ -7,6 +7,19 @@ use Illuminate\Support\Collection;
 
 class ProductLineRepositoryTransformer
 {
+    public static function getFilter(Collection $items): array
+    {
+        $result = [];
+        foreach ($items as $it) {
+            $result[] = [
+                'id' => BaseTransformer::convertIdToString($it['_id'] ?? null),
+                'name' => $it['name'] ?? null,
+                'slug' => $it['slug'] ?? null,
+            ];
+        }
+        return $result;
+    }
+
     public static function getProductLineList(Collection $items): array
     {
         $result = [];
@@ -21,7 +34,7 @@ class ProductLineRepositoryTransformer
                 'sort' => (int) ($item['sort'] ?? 0),
                 'status' => $item['status'] ?? null,
                 'status_label' => ProductLine::getAllStatus()[$item['status'] ?? ''] ?? null,
-                'banner' => $banner ? ['id' => BaseTransformer::convertIdToString($banner['_id'] ?? null), 'url' => $banner['url'] ?? null] : null,
+                'banner' => FileRepositoryTransformer::convertRaw($banner),
                 'product_count' => (int) ($item['product_count'] ?? 0),
                 'created_at' => $item['created_at'] ?? null,
                 'updated_at' => $item['updated_at'] ?? null,
